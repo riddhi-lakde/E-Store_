@@ -1,126 +1,178 @@
 package com.estore.entity;
 
-import java.io.Serializable;
+import java.time.LocalDateTime;
+//import java.util.ArrayList;
+//import java.util.HashSet;
+//import java.util.List;
+//import java.util.Set;
 
+//import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+//import jakarta.persistence.ElementCollection;
+//import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
+//import jakarta.persistence.EnumType;
+//import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+//import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name = "product")
-public class Product implements Serializable {
+public class Product {
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	private Long id;
+	
+	@Column(name = "title")
+	private String title;
+	
+	@Column(name = "description")
+	private String description;
 
-    private static final long serialVersionUID = 1L;
+	@Column(name = "price")
+	private int price;
+	
+	@Column(name = "quantity")
+	private int quantity;
+	
+	@Column(name = "brand")
+	private String brand;
+	
+	@Column(name = "color")
+	private String color;
+	
+	@Column(name = "image_url")
+	private String imageUrl;
+	
+//	@ElementCollection(targetClass = Size.class)
+//	@Enumerated(EnumType.STRING)
+//	private Set<Size> sizes = new HashSet<>();
+	
+	@ManyToOne()
+	@JoinColumn(name = "category_id")
+	private Category category;
+	
+	private LocalDateTime createAt;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
-    private Integer id;
+	public Product() {
+		// TODO Auto-generated constructor stub
+	}
 
-    @Column(name = "productid")
-    private Integer productId;
+	@Override
+	public String toString() {
+		return "Product [id=" + id + ", title=" + title + ", description=" + description + ", price=" + price
+				+ ", quantity=" + quantity + ", brand=" + brand + ", color=" + color + ", imageUrl=" + imageUrl
+				+ ",  category=" + category + ", createAt=" + createAt + "]";
+	}
 
-    @Column(name = "productname")
-    private String productName;
+	public Product(Long id, String title, String description, int price, int quantity, String brand, String color,
+			String imageUrl,  Category category, LocalDateTime createAt) {
+		super();
+		this.id = id;
+		this.title = title;
+		this.description = description;
+		this.price = price;
+		this.quantity = quantity;
+		this.brand = brand;
+		this.color = color;
+		this.imageUrl = imageUrl;
+		//this.sizes = sizes;
+		this.category = category;
+		this.createAt = createAt;
+	}
 
-    @Column(name = "productdescription")
-    private String productDescription;
+	public Long getId() {
+		return id;
+	}
 
-    @Column(name = "quantity")
-    private Integer quantity;
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-    @Column(name = "amount")
-    private double amount;
+	public String getTitle() {
+		return title;
+	}
 
-    @Column(name = "status")
-    private String status;
+	public void setTitle(String title) {
+		this.title = title;
+	}
 
-    // Default Constructor
-    public Product() {
-    }
+	public String getDescription() {
+		return description;
+	}
 
-    // Parameterized Constructor
-    public Product(Integer productId, String productName, String productDescription,
-                   Integer quantity, Double amount, String status) {
-        this.productId = productId;
-        this.productName = productName;
-        this.productDescription = productDescription;
-        this.quantity = quantity;
-        this.amount = amount;
-        this.status = status;
-    }
+	public void setDescription(String description) {
+		this.description = description;
+	}
 
-    // Getters and Setters
+	public int getPrice() {
+		return price;
+	}
 
-    public Integer getId() {
-        return id;
-    }
+	public void setPrice(int price) {
+		this.price = price;
+	}
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
+	public int getQuantity() {
+		return quantity;
+	}
 
-    public Integer getProductId() {
-        return productId;
-    }
+	public void setQuantity(int quantity) {
+		this.quantity = quantity;
+	}
 
-    public void setProductId(Integer productId) {
-        this.productId = productId;
-    }
+	public String getBrand() {
+		return brand;
+	}
 
-    public String getProductName() {
-        return productName;
-    }
+	public void setBrand(String brand) {
+		this.brand = brand;
+	}
 
-    public void setProductName(String productName) {
-        this.productName = productName;
-    }
+	public String getColor() {
+		return color;
+	}
 
-    public String getProductDescription() {
-        return productDescription;
-    }
+	public void setColor(String color) {
+		this.color = color;
+	}
 
-    public void setProductDescription(String productDescription) {
-        this.productDescription = productDescription;
-    }
+	public String getImageUrl() {
+		return imageUrl;
+	}
 
-    public Integer getQuantity() {
-        return quantity;
-    }
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
+	}
 
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
-    }
+//	public Set<Size> getSizes() {
+//		return sizes;
+//	}
+//
+//	public void setSizes(Set<Size> sizes) {
+//		this.sizes = sizes;
+//	}
 
-    public Double getAmount() {
-        return amount;
-    }
+	public Category getCategory() {
+		return category;
+	}
 
-    public void setAmount(Double amount) {
-        this.amount = amount;
-    }
+	public void setCategory(Category category) {
+		this.category = category;
+	}
 
-    public String getStatus() {
-        return status;
-    }
+	public LocalDateTime getCreateAt() {
+		return createAt;
+	}
 
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    @Override
-    public String toString() {
-        return "product{" +
-                "id=" + id +
-                ", productId=" + productId +
-                ", productName='" + productName + '\'' +
-                ", productDescription='" + productDescription + '\'' +
-                ", quantity=" + quantity +
-                ", amount=" + amount +
-                ", status='" + status + '\'' +
-                '}';
-    }
+	public void setCreateAt(LocalDateTime createAt) {
+		this.createAt = createAt;
+	}
+	
+	
+	
 }
