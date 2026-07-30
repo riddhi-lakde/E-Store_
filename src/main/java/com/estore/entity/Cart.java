@@ -1,36 +1,47 @@
 package com.estore.entity;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "cart")
 @JsonPropertyOrder({
     "cartId",
-    "userId",
+    "user",
+    "cartItems",
     "totalPrice",
-    "createdTime"
+    "createdTime",
+    "totalItems",
+    "totalDiscountedPrice",
+    "discount"
 })
-public class Cart implements Serializable {
-
-    private static final long serialVersionUID = 1L;
+public class Cart {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "cart_id")
     private Integer cartId;
 
-    @Column(name = "user_id")
-    private Integer userId;
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<CartItem> cartItems = new HashSet<>();
 
     @Column(name = "total_price")
     private double totalPrice;
@@ -38,11 +49,31 @@ public class Cart implements Serializable {
     @Column(name = "created_time")
     private LocalDateTime createdTime;
 
+    @Column(name = "total_items")
+    private int totalItems;
+
+    private int totalDiscountedPrice;
+
+    private int discount;
+
     // Default Constructor
     public Cart() {
     }
 
-    // Getters and Setters
+    // Parameterized Constructor
+    public Cart(Integer cartId, User user, Set<CartItem> cartItems,
+                double totalPrice, LocalDateTime createdTime,
+                int totalItems, int totalDiscountedPrice, int discount) {
+
+        this.cartId = cartId;
+        this.user = user;
+        this.cartItems = cartItems;
+        this.totalPrice = totalPrice;
+        this.createdTime = createdTime;
+        this.totalItems = totalItems;
+        this.totalDiscountedPrice = totalDiscountedPrice;
+        this.discount = discount;
+    }
 
     public Integer getCartId() {
         return cartId;
@@ -52,19 +83,27 @@ public class Cart implements Serializable {
         this.cartId = cartId;
     }
 
-    public Integer getUserId() {
-        return userId;
+    public User getUser() {
+        return user;
     }
 
-    public void setUserId(Integer userId) {
-        this.userId = userId;
+    public void setUser(User user) {
+        this.user = user;
     }
 
-    public Double getTotalPrice() {
+    public Set<CartItem> getCartItems() {
+        return cartItems;
+    }
+
+    public void setCartItems(Set<CartItem> cartItems) {
+        this.cartItems = cartItems;
+    }
+
+    public double getTotalPrice() {
         return totalPrice;
     }
 
-    public void setTotalPrice(Double totalPrice) {
+    public void setTotalPrice(double totalPrice) {
         this.totalPrice = totalPrice;
     }
 
@@ -74,5 +113,29 @@ public class Cart implements Serializable {
 
     public void setCreatedTime(LocalDateTime createdTime) {
         this.createdTime = createdTime;
+    }
+
+    public int getTotalItems() {
+        return totalItems;
+    }
+
+    public void setTotalItems(int totalItems) {
+        this.totalItems = totalItems;
+    }
+
+    public int getTotalDiscountedPrice() {
+        return totalDiscountedPrice;
+    }
+
+    public void setTotalDiscountedPrice(int totalDiscountedPrice) {
+        this.totalDiscountedPrice = totalDiscountedPrice;
+    }
+
+    public int getDiscount() {
+        return discount;
+    }
+
+    public void setDiscount(int discount) {
+        this.discount = discount;
     }
 }

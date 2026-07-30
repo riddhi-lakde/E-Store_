@@ -1,59 +1,64 @@
 package com.estore.entity;
 
-import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.Objects;
 
-import jakarta.persistence.Column;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "order_item")
-public class OrderItem implements Serializable {
-
-    private static final long serialVersionUID = 1L;
+public class OrderItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "order_item_id")
     private Integer orderItemId;
 
-    @Column(name = "order_id")
-    private Integer orderId;
+    @JsonIgnore
+    @ManyToOne
+    @JoinColumn(name = "order_id")
+    private Order order;
 
-    @Column(name = "product_id")
-    private Integer productId;
+    @ManyToOne
+    @JoinColumn(name = "product_id")
+    private Product product;
 
-    @Column(name = "quantity")
-    private Integer quantity;
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
-    @Column(name = "price")
-    private double price;
-
-    @Column(name = "discounted_price")
-    private double discountedPrice;
-
-    @Column(name = "size")
     private String size;
 
-    // Default Constructor
+    private int quantity;
+
+    private double price;
+
+    private double discountedPrice;
+
+    private LocalDateTime deliveryDate;
+
     public OrderItem() {
     }
 
-    // Parameterized Constructor
-    public OrderItem(Integer orderId, Integer productId, Integer quantity,
-                     Double price, Double discountedPrice, String size) {
-        this.orderId = orderId;
-        this.productId = productId;
+    public OrderItem(Order order, Product product, User user, String size,
+                     int quantity, double price, double discountedPrice,
+                     LocalDateTime deliveryDate) {
+        this.order = order;
+        this.product = product;
+        this.user = user;
+        this.size = size;
         this.quantity = quantity;
         this.price = price;
         this.discountedPrice = discountedPrice;
-        this.size = size;
+        this.deliveryDate = deliveryDate;
     }
-
-    // Getters and Setters
 
     public Integer getOrderItemId() {
         return orderItemId;
@@ -63,44 +68,28 @@ public class OrderItem implements Serializable {
         this.orderItemId = orderItemId;
     }
 
-    public Integer getOrderId() {
-        return orderId;
+    public Order getOrder() {
+        return order;
     }
 
-    public void setOrderId(Integer orderId) {
-        this.orderId = orderId;
+    public void setOrder(Order order) {
+        this.order = order;
     }
 
-    public Integer getProductId() {
-        return productId;
+    public Product getProduct() {
+        return product;
     }
 
-    public void setProductId(Integer productId) {
-        this.productId = productId;
+    public void setProduct(Product product) {
+        this.product = product;
     }
 
-    public Integer getQuantity() {
-        return quantity;
+    public User getUser() {
+        return user;
     }
 
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
-    }
-
-    public Double getPrice() {
-        return price;
-    }
-
-    public void setPrice(Double price) {
-        this.price = price;
-    }
-
-    public Double getDiscountedPrice() {
-        return discountedPrice;
-    }
-
-    public void setDiscountedPrice(Double discountedPrice) {
-        this.discountedPrice = discountedPrice;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public String getSize() {
@@ -111,14 +100,74 @@ public class OrderItem implements Serializable {
         this.size = size;
     }
 
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public double getDiscountedPrice() {
+        return discountedPrice;
+    }
+
+    public void setDiscountedPrice(double discountedPrice) {
+        this.discountedPrice = discountedPrice;
+    }
+
+    public LocalDateTime getDeliveryDate() {
+        return deliveryDate;
+    }
+
+    public void setDeliveryDate(LocalDateTime deliveryDate) {
+        this.deliveryDate = deliveryDate;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(orderItemId, order, product, user, size,
+                quantity, price, discountedPrice, deliveryDate);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (!(obj instanceof OrderItem))
+            return false;
+
+        OrderItem other = (OrderItem) obj;
+
+        return Objects.equals(orderItemId, other.orderItemId)
+                && Objects.equals(order, other.order)
+                && Objects.equals(product, other.product)
+                && Objects.equals(user, other.user)
+                && Objects.equals(size, other.size)
+                && quantity == other.quantity
+                && Double.compare(price, other.price) == 0
+                && Double.compare(discountedPrice, other.discountedPrice) == 0
+                && Objects.equals(deliveryDate, other.deliveryDate);
+    }
+
     @Override
     public String toString() {
         return "OrderItem [orderItemId=" + orderItemId +
-                ", orderId=" + orderId +
-                ", productId=" + productId +
+                ", order=" + (order != null ? order.getOrderId() : null) +
+                ", product=" + (product != null ? product.getId() : null) +
+                ", user=" + (user != null ? user.getId() : null) +
+                ", size=" + size +
                 ", quantity=" + quantity +
                 ", price=" + price +
                 ", discountedPrice=" + discountedPrice +
-                ", size=" + size + "]";
+                ", deliveryDate=" + deliveryDate + "]";
     }
 }

@@ -1,18 +1,18 @@
 package com.estore.service;
 
+import java.util.List;
+
 import com.estore.entity.Product;
 
 public interface ProductService {
 
-    // Save Product
-    Product saveProduct(Product product);
+    Product createProduct(Product product);
 
-    // Get All Products
-    Iterable<Product> getAllProducts();
+    Product updateProduct(Long id, Product product);
 
-    // Get Product By Id
-    Product getProductById(Integer id);
+    void deleteProduct(Long id);
 
-    // Delete Product
-    void deleteProduct(Integer id);
+    Product getProductById(Long id);
+
+    List<Product> getAllProducts();
 }

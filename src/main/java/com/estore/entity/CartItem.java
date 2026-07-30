@@ -1,91 +1,162 @@
 package com.estore.entity;
 
-import java.io.Serializable;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "cart_item")
-public class CartItem implements Serializable {
-
-    private static final long serialVersionUID = 1L;
+public class CartItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "cart_item_id")
     private Integer cartItemId;
 
-    @Column(name = "cart_id")
-    private Integer cartId;
+    @JsonIgnore
+	@ManyToOne
+	private Cart cart;
 
-    @Column(name = "product_id")
-    private Integer productId;
+	@ManyToOne
+	private Product product;
+	
+	private String size;
 
     @Column(name = "quantity")
     private Integer quantity;
 
     @Column(name = "price")
     private double price;
+    
+    private int discountedPrice;
 
     @Column(name = "sub_total")
     private double subTotal;
+    
+    private long userId;
 
     // Default Constructor
     public CartItem() {
     }
 
-    // Getters and Setters
+	public Integer getCartItemId() {
+		return cartItemId;
+	}
 
-    public Integer getCartItemId() {
-        return cartItemId;
-    }
+	public void setCartItemId(Integer cartItemId) {
+		this.cartItemId = cartItemId;
+	}
 
-    public void setCartItemId(Integer cartItemId) {
-        this.cartItemId = cartItemId;
-    }
+	public Cart getCart() {
+		return cart;
+	}
 
-    public Integer getCartId() {
-        return cartId;
-    }
+	public void setCart(Cart cart) {
+		this.cart = cart;
+	}
 
-    public void setCartId(Integer cartId) {
-        this.cartId = cartId;
-    }
+	public Product getProduct() {
+		return product;
+	}
 
-    public Integer getProductId() {
-        return productId;
-    }
+	public void setProduct(Product product) {
+		this.product = product;
+	}
 
-    public void setProductId(Integer productId) {
-        this.productId = productId;
-    }
+	public String getSize() {
+		return size;
+	}
 
-    public Integer getQuantity() {
-        return quantity;
-    }
+	public void setSize(String size) {
+		this.size = size;
+	}
 
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
-    }
+	public Integer getQuantity() {
+		return quantity;
+	}
 
-    public Double getPrice() {
-        return price;
-    }
+	public void setQuantity(Integer quantity) {
+		this.quantity = quantity;
+	}
 
-    public void setPrice(Double price) {
-        this.price = price;
-    }
+	public double getPrice() {
+		return price;
+	}
 
-    public Double getSubTotal() {
-        return subTotal;
-    }
+	public void setPrice(double price) {
+		this.price = price;
+	}
 
-    public void setSubTotal(Double subTotal) {
-        this.subTotal = subTotal;
-    }
+	public int getDiscountedPrice() {
+		return discountedPrice;
+	}
+
+	public void setDiscountedPrice(int discountedPrice) {
+		this.discountedPrice = discountedPrice;
+	}
+
+	public double getSubTotal() {
+		return subTotal;
+	}
+
+	public void setSubTotal(double subTotal) {
+		this.subTotal = subTotal;
+	}
+
+	public long getUserId() {
+		return userId;
+	}
+
+	public void setUserId(long userId) {
+		this.userId = userId;
+	}
+
+	public CartItem(Integer cartItemId, Cart cart, Product product, String size, Integer quantity, double price,
+			int discountedPrice, double subTotal, long userId) {
+		super();
+		this.cartItemId = cartItemId;
+		this.cart = cart;
+		this.product = product;
+		this.size = size;
+		this.quantity = quantity;
+		this.price = price;
+		this.discountedPrice = discountedPrice;
+		this.subTotal = subTotal;
+		this.userId = userId;
+	}
+
+//	@Override
+//	public int hashCode() {
+//		return Objects.hash(cart, cartItemId, discountedPrice, price, product, quantity, size, subTotal, userId);
+//	}
+//
+//	@Override
+//	public boolean equals(Object obj) {
+//		if (this == obj)
+//			return true;
+//		if (obj == null)
+//			return false;
+//		if (getClass() != obj.getClass())
+//			return false;
+//		CartItem other = (CartItem) obj;
+//		return Objects.equals(cart, other.cart) && Objects.equals(cartItemId, other.cartItemId)
+//				&& discountedPrice == other.discountedPrice
+//				&& Double.doubleToLongBits(price) == Double.doubleToLongBits(other.price)
+//				&& Objects.equals(product, other.product) && Objects.equals(quantity, other.quantity)
+//				&& Objects.equals(size, other.size)
+//				&& Double.doubleToLongBits(subTotal) == Double.doubleToLongBits(other.subTotal)
+//				&& userId == other.userId;
+//	}
+
+   
+    
+    
+
 }
