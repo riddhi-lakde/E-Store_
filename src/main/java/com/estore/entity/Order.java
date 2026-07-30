@@ -47,9 +47,44 @@ public class Order {
 //    @Embedded
 //    private PaymentDetails paymentDetails=new PaymentDetails();
 
-    private double totalPrice;
+    private double totalAmount;
     
-    private Integer totalDiscountedPrice;
+    public Order(Long id, String orderId, User user, List<OrderItem> orderItems, LocalDateTime orderDate,
+			LocalDateTime deliveryDate, Address shippingAddress, double totalAmount, Integer totalDiscountedPrice,
+			Integer discount, OrderStatus orderStatus, int totalItem, LocalDateTime createdAt) {
+		super();
+		this.id = id;
+		this.orderId = orderId;
+		this.user = user;
+		this.orderItems = orderItems;
+		this.orderDate = orderDate;
+		this.deliveryDate = deliveryDate;
+		this.shippingAddress = shippingAddress;
+		this.totalAmount = totalAmount;
+		this.totalDiscountedPrice = totalDiscountedPrice;
+		this.discount = discount;
+		this.orderStatus = orderStatus;
+		this.totalItem = totalItem;
+		this.createdAt = createdAt;
+	}
+
+	public double getTotalAmount() {
+		return totalAmount;
+	}
+
+	public void setTotalAmount(double totalAmount) {
+		this.totalAmount = totalAmount;
+	}
+
+	public Integer getDiscount() {
+		return discount;
+	}
+
+	public void setDiscount(Integer discount) {
+		this.discount = discount;
+	}
+
+	private Integer totalDiscountedPrice;
     
     private Integer discount;
 
@@ -141,14 +176,6 @@ public class Order {
 
 	public void setShippingAddress(Address shippingAddress) {
 		this.shippingAddress = shippingAddress;
-	}
-
-	public double getTotalPrice() {
-		return totalPrice;
-	}
-
-	public void setTotalPrice(double totalPrice) {
-		this.totalPrice = totalPrice;
 	}
 
 	public OrderStatus getOrderStatus() {
