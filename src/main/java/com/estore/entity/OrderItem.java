@@ -163,7 +163,7 @@ public class OrderItem {
         return "OrderItem [orderItemId=" + orderItemId +
                 ", order=" + (order != null ? order.getOrderId() : null) +
                 ", product=" + (product != null ? product.getId() : null) +
-                ", user=" + (user != null ? user.getUserId() : null) +
+                ", user=" + (user != null ? user.getId() : null) +
                 ", size=" + size +
                 ", quantity=" + quantity +
                 ", price=" + price +

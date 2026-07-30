@@ -1,5 +1,5 @@
 package com.estore.entity;
-
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,6 +7,7 @@ import com.estore.user.domain.UserRole;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -15,133 +16,150 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-	@Table(name = "users")
-	public class User {
+@Table(name = "users")
+public class User {
 
-	    @Id
-	    @GeneratedValue(strategy = GenerationType.IDENTITY)
-	    private Integer userId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	    private String firstName;
+    @Column(name = "first_name")
+    private String firstName;
+    
+    @Column(name = "last_name")
+    private String lastName;
 
-	    private String lastName;
+    @Column(name = "password")
+    private String password;
 
-	    private String email;
+    @Column(name = "email")
+    private String email;
+    
+    private UserRole role;
+    
+    private String mobile;
 
-	    private String password;
+    
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Address> addresses=new ArrayList<>();
+    @JsonIgnore
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL,orphanRemoval = true)
+    private List<Rating>ratings=new ArrayList<>();
+    
+    @JsonIgnore
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL,orphanRemoval = true)
+    private List<Review>reviews=new ArrayList<>();
+    
+    private LocalDateTime createdAt;
+    
+    public User() {
+		
+	}
 
-	    private String mobileNumber;
-	    
-	    private UserRole role;
+	public User(Long id, String firstName, String lastName, String password, String email, UserRole role, String mobile,
+			List<Address> addresses,  List<Rating> ratings,
+			List<Review> reviews, LocalDateTime createdAt) {
+		super();
+		this.id = id;
+		this.firstName = firstName;
+		this.lastName = lastName;
+		this.password = password;
+		this.email = email;
+		this.role = role;
+		this.mobile = mobile;
+		this.addresses = addresses;
+	
+		this.ratings = ratings;
+		this.reviews = reviews;
+		this.createdAt = createdAt;
+	}
 
-	    public User(Integer userId, String firstName, String lastName, String email, String password,
-				String mobileNumber, UserRole role, List<Address> addresses, List<Rating> ratings,
-				List<Review> reviews) {
-			super();
-			this.userId = userId;
-			this.firstName = firstName;
-			this.lastName = lastName;
-			this.email = email;
-			this.password = password;
-			this.mobileNumber = mobileNumber;
-			this.role = role;
-			this.addresses = addresses;
-			this.ratings = ratings;
-			this.reviews = reviews;
-		}
+	public List<Rating> getRatings() {
+		return ratings;
+	}
 
-		public UserRole getRole() {
-			return role;
-		}
+	public void setRatings(List<Rating> ratings) {
+		this.ratings = ratings;
+	}
 
-		public void setRole(UserRole role) {
-			this.role = role;
-		}
+	public List<Review> getReviews() {
+		return reviews;
+	}
 
-		public List<Rating> getRatings() {
-			return ratings;
-		}
+	public void setReviews(List<Review> reviews) {
+		this.reviews = reviews;
+	}
 
-		public void setRatings(List<Rating> ratings) {
-			this.ratings = ratings;
-		}
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
 
-		public List<Review> getReviews() {
-			return reviews;
-		}
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
 
-		public void setReviews(List<Review> reviews) {
-			this.reviews = reviews;
-		}
+	public Long getId() {
+		return id;
+	}
 
-		@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-	    private List<Address> addresses = new ArrayList<>();
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-	    @JsonIgnore
-	    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL,orphanRemoval = true)
-	    private List<Rating>ratings=new ArrayList<>();
-	    
-	    @JsonIgnore
-	    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL,orphanRemoval = true)
-	    private List<Review>reviews=new ArrayList<>();
-	    
-	    public User() {
-	    }
+	public String getFirstName() {
+		return firstName;
+	}
 
-	    public Integer getUserId() {
-	        return userId;
-	    }
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
 
-	    public void setUserId(Integer userId) {
-	        this.userId = userId;
-	    }
+	public String getLastName() {
+		return lastName;
+	}
 
-	    public String getFirstName() {
-	        return firstName;
-	    }
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
 
-	    public void setFirstName(String firstName) {
-	        this.firstName = firstName;
-	    }
+	public String getPassword() {
+		return password;
+	}
 
-	    public String getLastName() {
-	        return lastName;
-	    }
+	public void setPassword(String password) {
+		this.password = password;
+	}
 
-	    public void setLastName(String lastName) {
-	        this.lastName = lastName;
-	    }
+	public String getEmail() {
+		return email;
+	}
 
-	    public String getEmail() {
-	        return email;
-	    }
+	public void setEmail(String email) {
+		this.email = email;
+	}
 
-	    public void setEmail(String email) {
-	        this.email = email;
-	    }
+	public UserRole getRole() {
+		return role;
+	}
 
-	    public String getPassword() {
-	        return password;
-	    }
+	public void setRole(UserRole role) {
+		this.role = role;
+	}
 
-	    public void setPassword(String password) {
-	        this.password = password;
-	    }
+	public String getMobile() {
+		return mobile;
+	}
 
-	    public String getMobileNumber() {
-	        return mobileNumber;
-	    }
+	public void setMobile(String mobile) {
+		this.mobile = mobile;
+	}
 
-	    public void setMobileNumber(String mobileNumber) {
-	        this.mobileNumber = mobileNumber;
-	    }
+	public List<Address> getAddresses() {
+		return addresses;
+	}
 
-	    public List<Address> getAddresses() {
-	        return addresses;
-	    }
-
-	    public void setAddresses(List<Address> addresses) {
-	        this.addresses = addresses;
-	    }
-
+	public void setAddresses(List<Address> addresses) {
+		this.addresses = addresses;
+	}
+    
 }
