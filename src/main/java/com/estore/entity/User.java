@@ -39,7 +39,7 @@ public class User {
     
     private String mobile;
 
-    
+    @JsonIgnore
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Address> addresses=new ArrayList<>();
     @JsonIgnore

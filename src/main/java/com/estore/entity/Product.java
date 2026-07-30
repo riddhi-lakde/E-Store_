@@ -8,9 +8,9 @@ import java.util.Objects;
 import java.util.Set;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
-import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -38,8 +38,8 @@ public class Product {
     @Column(name = "discounted_price")
     private int discountedPrice;
 
-    @Column(name = "discount_persent")
-    private int discountPersent;
+    @Column(name = "discount_percent")
+    private int discountPercent;
 
     @Column(name = "quantity")
     private int quantity;
@@ -50,9 +50,11 @@ public class Product {
     @Column(name = "color")
     private String color;
 
-    @Embedded
     @ElementCollection
-    @Column(name = "sizes")
+    @CollectionTable(
+        name = "product_sizes",
+        joinColumns = @JoinColumn(name = "product_id")
+    )
     private Set<Size> sizes = new HashSet<>();
 
     @Column(name = "image_url")
@@ -77,7 +79,7 @@ public class Product {
     }
 
     public Product(Long id, String title, String description, int price,
-                   int discountedPrice, int discountPersent,
+                   int discountedPrice, int discountPercent,
                    int quantity, String brand, String color,
                    Set<Size> sizes, String imageUrl,
                    List<Rating> ratings, List<Review> reviews,
@@ -89,7 +91,7 @@ public class Product {
         this.description = description;
         this.price = price;
         this.discountedPrice = discountedPrice;
-        this.discountPersent = discountPersent;
+        this.discountPercent = discountPercent;
         this.quantity = quantity;
         this.brand = brand;
         this.color = color;
@@ -142,12 +144,12 @@ public class Product {
         this.discountedPrice = discountedPrice;
     }
 
-    public int getDiscountPersent() {
-        return discountPersent;
+    public int getDiscountPercent() {
+        return discountPercent;
     }
 
-    public void setDiscountPersent(int discountPersent) {
-        this.discountPersent = discountPersent;
+    public void setDiscountPercent(int discountPersent) {
+        this.discountPercent = discountPersent;
     }
 
     public int getQuantity() {
@@ -238,7 +240,7 @@ public class Product {
                 color,
                 createdAt,
                 description,
-                discountPersent,
+                discountPercent,
                 discountedPrice,
                 id,
                 imageUrl,
@@ -266,7 +268,7 @@ public class Product {
                 && Objects.equals(description, other.description)
                 && price == other.price
                 && discountedPrice == other.discountedPrice
-                && discountPersent == other.discountPersent
+                && discountPercent == other.discountPercent
                 && quantity == other.quantity
                 && Objects.equals(brand, other.brand)
                 && Objects.equals(color, other.color)
@@ -286,7 +288,7 @@ public class Product {
                 + ", description=" + description
                 + ", price=" + price
                 + ", discountedPrice=" + discountedPrice
-                + ", discountPersent=" + discountPersent
+                + ", discountPersent=" + discountPercent
                 + ", quantity=" + quantity
                 + ", brand=" + brand
                 + ", color=" + color
