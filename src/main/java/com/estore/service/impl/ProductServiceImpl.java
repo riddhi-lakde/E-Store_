@@ -22,7 +22,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product createProduct(Product product) {
-        product.setCreateAt(LocalDateTime.now());
+        product.setCreatedAt(LocalDateTime.now());
         return productRepository.save(product);
     }
 

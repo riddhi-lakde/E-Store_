@@ -1,71 +1,173 @@
 package com.estore.entity;
-import java.io.Serializable;
-import java.time.LocalDate;
 
-import jakarta.persistence.*;
+
+
+
+import com.estore.user.domain.OrderStatus;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+
+import java.util.List;
+
 
 @Entity
 @Table(name = "orders")
-public class Order implements Serializable {
-
-    private static final long serialVersionUID = 1L;
+public class Order {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer orderId;
+    private Long id;
 
-    @Column(name = "order_status")
-    private String orderStatus;
+    @Column(name="order_id")
+    private String orderId;
+  
+    @ManyToOne
+    private User user;
 
-    @Column(name = "total_amount")
-    private double totalAmount;
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<OrderItem> orderItems = new ArrayList<>();
 
-    @Column(name = "order_date")
-    private LocalDate orderDate;
+    private LocalDateTime orderDate;
 
-    @Column(name = "delivery_date")
-    private LocalDate deliveryDate;
+    private LocalDateTime deliveryDate;
+
+    @OneToOne
+    private Address shippingAddress;
+
+//    @Embedded
+//    private PaymentDetails paymentDetails=new PaymentDetails();
+
+    private double totalPrice;
+    
+    private Integer totalDiscountedPrice;
+    
+    private Integer discount;
+
+    private OrderStatus orderStatus;
+    
+    private int totalItem;
+    
+    private LocalDateTime createdAt;
 
     public Order() {
-    }
+		
+	}
 
-    public Integer getOrderId() {
-        return orderId;
-    }
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
 
-    public void setOrderId(Integer orderId) {
-        this.orderId = orderId;
-    }
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
 
-    public String getOrderStatus() {
-        return orderStatus;
-    }
+	public int getTotalItem() {
+		return totalItem;
+	}
 
-    public void setOrderStatus(String orderStatus) {
-        this.orderStatus = orderStatus;
-    }
+	public void setTotalItem(int totalItem) {
+		this.totalItem = totalItem;
+	}
 
-    public Double getTotalAmount() {
-        return totalAmount;
-    }
+	public Integer getDiscounte() {
+		return discount;
+	}
 
-    public void setTotalAmount(Double totalAmount) {
-        this.totalAmount = totalAmount;
-    }
+	public void setDiscounte(Integer discount) {
+		this.discount = discount;
+	}
 
-    public LocalDate getOrderDate() {
-        return orderDate;
-    }
+	public Integer getTotalDiscountedPrice() {
+		return totalDiscountedPrice;
+	}
 
-    public void setOrderDate(LocalDate orderDate) {
-        this.orderDate = orderDate;
-    }
+	public void setTotalDiscountedPrice(Integer totalDiscountedPrice) {
+		this.totalDiscountedPrice = totalDiscountedPrice;
+	}
 
-    public LocalDate getDeliveryDate() {
-        return deliveryDate;
-    }
+	public Long getId() {
+		return id;
+	}
 
-    public void setDeliveryDate(LocalDate deliveryDate) {
-        this.deliveryDate = deliveryDate;
-    }
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public User getUser() {
+		return user;
+	}
+
+	public void setUser(User user) {
+		this.user = user;
+	}
+
+	public List<OrderItem> getOrderItems() {
+		return orderItems;
+	}
+
+	public void setOrderItems(List<OrderItem> orderItems) {
+		this.orderItems = orderItems;
+	}
+
+	public LocalDateTime getOrderDate() {
+		return orderDate;
+	}
+
+	public void setOrderDate(LocalDateTime orderDate) {
+		this.orderDate = orderDate;
+	}
+
+	public LocalDateTime getDeliveryDate() {
+		return deliveryDate;
+	}
+
+	public void setDeliveryDate(LocalDateTime deliveryDate) {
+		this.deliveryDate = deliveryDate;
+	}
+
+	public Address getShippingAddress() {
+		return shippingAddress;
+	}
+
+	public void setShippingAddress(Address shippingAddress) {
+		this.shippingAddress = shippingAddress;
+	}
+
+	public double getTotalPrice() {
+		return totalPrice;
+	}
+
+	public void setTotalPrice(double totalPrice) {
+		this.totalPrice = totalPrice;
+	}
+
+	public OrderStatus getOrderStatus() {
+		return orderStatus;
+	}
+
+	public void setOrderStatus(OrderStatus orderStatus) {
+		this.orderStatus = orderStatus;
+	}
+
+	public String getOrderId() {
+		return orderId;
+	}
+
+	public void setOrderId(String orderId) {
+		this.orderId = orderId;
+	}
+
+    // constructors, getters and setters
+    
+    
 }
