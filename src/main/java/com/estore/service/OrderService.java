@@ -2,7 +2,6 @@ package com.estore.service;
 
 import java.util.Optional;
 
-
 import com.estore.entity.Order;
 
 public interface OrderService {
@@ -14,8 +13,11 @@ public interface OrderService {
     Iterable<Order> getAllOrders();
 
     // Get Order By Id
-    Optional<Order> getOrderById(Integer id);
+    Optional<Order> getOrderById(Long id);
+
+    // Update Order
+    Order updateOrder(Order order);
 
     // Delete Order
-    String deleteOrder(Integer id);
+    void deleteOrder(Long id);
 }
