@@ -35,9 +35,10 @@ public class CartController {
     }
 
     // Delete Cart
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public String deleteCart(@PathVariable Integer id) {
-        return cartService.deleteCart(id);
+    	cartService.deleteCart(id);
+        return "Cart Deleted Successfully";
     }
 
     // Update Cart
