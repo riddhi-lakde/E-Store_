@@ -16,20 +16,14 @@ public class Address {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer addressId;
+    private Long addressId;
 
     private String houseNo;
-
     private String street;
-
     private String city;
-
     private String state;
-
     private String country;
-
     private String pincode;
-
     private String mobile;
 
     @ManyToOne
@@ -40,9 +34,10 @@ public class Address {
     public Address() {
     }
 
-    public Address(Integer addressId, String houseNo, String street,
+    public Address(Long addressId, String houseNo, String street,
                    String city, String state, String country,
                    String pincode, User user, String mobile) {
+
         this.addressId = addressId;
         this.houseNo = houseNo;
         this.street = street;
@@ -54,11 +49,11 @@ public class Address {
         this.mobile = mobile;
     }
 
-    public Integer getAddressId() {
+    public Long getAddressId() {
         return addressId;
     }
 
-    public void setAddressId(Integer addressId) {
+    public void setAddressId(Long addressId) {
         this.addressId = addressId;
     }
 
