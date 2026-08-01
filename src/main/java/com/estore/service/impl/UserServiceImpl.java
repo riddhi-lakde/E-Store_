@@ -1,5 +1,5 @@
 package com.estore.service.impl;
-<<<<<<< Upstream, based on branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
+
 import java.util.List;
 import java.util.Optional;
 
@@ -40,7 +40,7 @@ public class UserServiceImpl implements UserService {
 	
 
 }
-=======
+
 
 import java.util.List;
 
@@ -106,4 +106,4 @@ public class UserServiceImpl implements UserService {
     }
 
 }
->>>>>>> c3f048b Added ProductController
+
