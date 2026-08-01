@@ -29,5 +29,5 @@ public interface CategoryService {
 
     void deleteCategory(Long id);
 
->>>>>>> c3f048b Added ProductController
+
 }
