@@ -52,6 +52,10 @@ public class Order {
     @JoinColumn(name = "shipping_address_address_id")
     private Address shippingAddress;
 
+<<<<<<< HEAD
+=======
+    @Column(name = "total_amount")
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
     private double totalAmount;
 
     @Column(name = "total_discounted_price")
@@ -70,7 +74,13 @@ public class Order {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+<<<<<<< HEAD
+=======
+    public Order() {
+    }
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
 
+<<<<<<< HEAD
     // Default Constructor
 
     public Order() {
@@ -91,6 +101,13 @@ public class Order {
                  Integer discount,
                  OrderStatus orderStatus,
                  int totalItem,
+=======
+    public Order(Long id, String orderId, User user, List<OrderItem> orderItems,
+                 LocalDateTime orderDate, LocalDateTime deliveryDate,
+                 Address shippingAddress, double totalAmount,
+                 Integer totalDiscountedPrice, Integer discount,
+                 OrderStatus orderStatus, int totalItem,
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
                  LocalDateTime createdAt) {
 
         this.id = id;
@@ -128,7 +145,10 @@ public class Order {
         this.orderId = orderId;
     }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
     public User getUser() {
         return user;
     }
@@ -137,7 +157,10 @@ public class Order {
         this.user = user;
     }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
     public List<OrderItem> getOrderItems() {
         return orderItems;
     }
@@ -146,7 +169,10 @@ public class Order {
         this.orderItems = orderItems;
     }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
     public LocalDateTime getOrderDate() {
         return orderDate;
     }
@@ -155,7 +181,10 @@ public class Order {
         this.orderDate = orderDate;
     }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
     public LocalDateTime getDeliveryDate() {
         return deliveryDate;
     }
@@ -232,6 +261,7 @@ public class Order {
 
     @Override
     public String toString() {
+<<<<<<< HEAD
         return "Order [id=" + id
                 + ", orderId=" + orderId
                 + ", user=" + user
@@ -246,5 +276,22 @@ public class Order {
                 + ", totalItem=" + totalItem
                 + ", createdAt=" + createdAt
                 + "]";
+=======
+        return "Order{" +
+                "id=" + id +
+                ", orderId='" + orderId + '\'' +
+                ", user=" + user +
+                ", orderItems=" + orderItems +
+                ", orderDate=" + orderDate +
+                ", deliveryDate=" + deliveryDate +
+                ", shippingAddress=" + shippingAddress +
+                ", totalAmount=" + totalAmount +
+                ", totalDiscountedPrice=" + totalDiscountedPrice +
+                ", discount=" + discount +
+                ", orderStatus=" + orderStatus +
+                ", totalItem=" + totalItem +
+                ", createdAt=" + createdAt +
+                '}';
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
     }
 }

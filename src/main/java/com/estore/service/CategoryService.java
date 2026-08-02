@@ -16,4 +16,9 @@ public interface CategoryService {
     Category getCategoryById(Long id);
 
     List<Category> getAllCategories();
+<<<<<<< HEAD
 }
+=======
+
+}
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git

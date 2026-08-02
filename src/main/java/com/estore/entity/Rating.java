@@ -89,8 +89,4 @@ public class Rating {
   
 
 
-<<<<<<< Upstream, based on branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
 }
-=======
-}
->>>>>>> c3f048b Added ProductController

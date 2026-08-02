@@ -1,48 +1,53 @@
 package com.estore.controller;
 
+import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.estore.entity.Address;
 import com.estore.service.AddressService;
 
 @RestController
-@RequestMapping("/address")
+@RequestMapping("/api/addresses")
 public class AddressController {
 
-    @Autowired
-    private AddressService addressService;
+    private final AddressService addressService;
 
-    // Save Address
-    @PostMapping("/save")
+    public AddressController(AddressService addressService) {
+        this.addressService = addressService;
+    }
+
+    @PostMapping
     public Address saveAddress(@RequestBody Address address) {
         return addressService.saveAddress(address);
     }
 
-    // Get All Addresses
-    @GetMapping("/all")
-    public Iterable<Address> getAllAddresses() {
+    @GetMapping
+    public List<Address> getAllAddresses() {
         return addressService.getAllAddresses();
     }
 
-    // Get Address By Id
     @GetMapping("/{id}")
-    public Optional<Address> getAddressById(@PathVariable Long id) {
-        return addressService.getAddressById(id);
+    public ResponseEntity<Address> getAddressById(@PathVariable Long id) {
+
+        Optional<Address> address = addressService.getAddressById(id);
+
+        return address.map(ResponseEntity::ok)
+                      .orElse(ResponseEntity.notFound().build());
     }
 
-    // Update Address
-    @PutMapping("/update")
+    @PutMapping
     public Address updateAddress(@RequestBody Address address) {
         return addressService.updateAddress(address);
     }
 
-    // Delete Address
-    @DeleteMapping("/delete/{id}")
-    public String deleteAddress(@PathVariable Long id) {
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteAddress(@PathVariable Long id) {
+
         addressService.deleteAddress(id);
-        return "Address Deleted Successfully";
+
+        return ResponseEntity.ok("Address deleted successfully");
     }
 }

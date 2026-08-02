@@ -1,8 +1,8 @@
 package com.estore.service.impl;
 
+import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.estore.entity.Address;
@@ -12,8 +12,11 @@ import com.estore.service.AddressService;
 @Service
 public class AddressServiceImpl implements AddressService {
 
-    @Autowired
-    private AddressRepository addressRepository;
+    private final AddressRepository addressRepository;
+
+    public AddressServiceImpl(AddressRepository addressRepository) {
+        this.addressRepository = addressRepository;
+    }
 
     @Override
     public Address saveAddress(Address address) {
@@ -21,7 +24,7 @@ public class AddressServiceImpl implements AddressService {
     }
 
     @Override
-    public Iterable<Address> getAllAddresses() {
+    public List<Address> getAllAddresses() {
         return addressRepository.findAll();
     }
 
@@ -39,5 +42,4 @@ public class AddressServiceImpl implements AddressService {
     public void deleteAddress(Long id) {
         addressRepository.deleteById(id);
     }
-
 }
