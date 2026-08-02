@@ -1,71 +1,3 @@
-<<<<<<< Upstream, based on branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
-//package com.estore.entity;
-//import java.io.Serializable;
-//
-//import jakarta.persistence.*;
-//
-//@Entity
-//@Table(name = "payment")
-//public class Payment implements Serializable {
-//
-//    private static final long serialVersionUID = 1L;
-//
-//    @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    private Integer paymentId;
-//
-//    private Integer orderId;
-//
-//    private double amount;
-//
-//    private String paymentMode;
-//
-//    private String paymentStatus;
-//
-//    public Payment() {
-//    }
-//
-//    public Integer getPaymentId() {
-//        return paymentId;
-//    }
-//
-//    public void setPaymentId(Integer paymentId) {
-//        this.paymentId = paymentId;
-//    }
-//
-//    public Integer getOrderId() {
-//        return orderId;
-//    }
-//
-//    public void setOrderId(Integer orderId) {
-//        this.orderId = orderId;
-//    }
-//
-//    public Double getAmount() {
-//        return amount;
-//    }
-//
-//    public void setAmount(Double amount) {
-//        this.amount = amount;
-//    }
-//
-//    public String getPaymentMode() {
-//        return paymentMode;
-//    }
-//
-//    public void setPaymentMode(String paymentMode) {
-//        this.paymentMode = paymentMode;
-//    }
-//
-//    public String getPaymentStatus() {
-//        return paymentStatus;
-//    }
-//
-//    public void setPaymentStatus(String paymentStatus) {
-//        this.paymentStatus = paymentStatus;
-//    }
-//}
-=======
 package com.estore.entity;
 
 import java.util.Objects;
@@ -159,14 +91,14 @@ public class Payment {
         if (this == obj)
             return true;
 
-        if (!(obj instanceof Payment))
+        if (obj == null || getClass() != obj.getClass())
             return false;
 
         Payment other = (Payment) obj;
 
-        return Objects.equals(paymentId, other.paymentId)
+        return Double.compare(other.amount, amount) == 0
+                && Objects.equals(paymentId, other.paymentId)
                 && Objects.equals(order, other.order)
-                && Double.compare(amount, other.amount) == 0
                 && Objects.equals(paymentMode, other.paymentMode)
                 && Objects.equals(paymentStatus, other.paymentStatus);
     }
@@ -180,4 +112,3 @@ public class Payment {
                 + ", paymentStatus=" + paymentStatus + "]";
     }
 }
->>>>>>> c3f048b Added ProductController
