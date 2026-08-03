@@ -34,8 +34,21 @@ public class AddressServiceImpl implements AddressService {
     }
 
     @Override
-    public Address updateAddress(Address address) {
-        return addressRepository.save(address);
+    public Address updateAddress(Long id, Address address) {
+
+        Address existingAddress = addressRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Address not found with id: " + id));
+
+        existingAddress.setHouseNo(address.getHouseNo());
+        existingAddress.setStreet(address.getStreet());
+        existingAddress.setCity(address.getCity());
+        existingAddress.setState(address.getState());
+        existingAddress.setCountry(address.getCountry());
+        existingAddress.setPincode(address.getPincode());
+        existingAddress.setMobile(address.getMobile());
+        existingAddress.setUser(address.getUser());
+
+        return addressRepository.save(existingAddress);
     }
 
     @Override

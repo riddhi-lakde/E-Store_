@@ -1,56 +1,54 @@
 package com.estore.service.impl;
 
-
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.estore.entity.Category;
 import com.estore.repository.CategoryRepository;
 import com.estore.service.CategoryService;
 
-
 @Service
 public class CategoryServiceImpl implements CategoryService {
 
-    private final CategoryRepository categoryRepository;
-
-    CategoryServiceImpl(CategoryRepository categoryRepository) {
-        this.categoryRepository = categoryRepository;
-    }
+    @Autowired
+    private CategoryRepository categoryRepository;
 
     @Override
-    public Category createCategory(Category category) {
+    public Category saveCategory(Category category) {
         return categoryRepository.save(category);
-    }
-
-    @Override
-    public Category updateCategory(Long id, Category category) {
-
-        Category existingCategory = categoryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Category not found"));
-
-        existingCategory.setName(category.getName());
-        existingCategory.setParentCategory(category.getParentCategory());
-        existingCategory.setLevel(category.getLevel());
-
-        return categoryRepository.save(existingCategory);
-    }
-
-    @Override
-    public void deleteCategory(Long id) {
-        categoryRepository.deleteById(id);
-    }
-
-    @Override
-    public Category getCategoryById(Long id) {
-        return categoryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Category not found"));
     }
 
     @Override
     public List<Category> getAllCategories() {
         return categoryRepository.findAll();
+    }
+
+    @Override
+    public Optional<Category> getCategoryById(Long categoryId) {
+        return categoryRepository.findById(categoryId);
+    }
+
+    @Override
+    public Category updateCategory(Category category) {
+        return categoryRepository.save(category);
+    }
+
+    @Override
+    public void deleteCategory(Long categoryId) {
+        categoryRepository.deleteById(categoryId);
+    }
+
+    @Override
+    public Category findByCategoryName(String categoryName) {
+        return categoryRepository.findByCategoryName(categoryName);
+    }
+
+    @Override
+    public Category findByCategoryNameAndParentCategory(String categoryName, String parentCategoryName) {
+        return categoryRepository.findByCategoryNameAndParentCategory(categoryName, parentCategoryName);
     }
 
 }

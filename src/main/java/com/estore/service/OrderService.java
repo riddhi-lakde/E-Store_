@@ -1,23 +1,29 @@
 package com.estore.service;
 
+import java.util.List;
 import java.util.Optional;
 
 import com.estore.entity.Order;
+import com.estore.entity.User;
+import com.estore.user.domain.OrderStatus;
 
 public interface OrderService {
 
-    // Save Order
     Order saveOrder(Order order);
 
-    // Get All Orders
-    Iterable<Order> getAllOrders();
+    List<Order> getAllOrders();
 
-    // Get Order By Id
     Optional<Order> getOrderById(Long id);
 
-    // Update Order
-    Order updateOrder(Order order);
+    Order updateOrder(Long id, Order order);
 
-    // Delete Order
     void deleteOrder(Long id);
+
+    Optional<Order> findByOrderId(String orderId);
+
+    List<Order> findByUser(User user);
+
+    List<Order> findByOrderStatus(OrderStatus orderStatus);
+
+    List<Order> findByUserOrderByCreatedAtDesc(User user);
 }

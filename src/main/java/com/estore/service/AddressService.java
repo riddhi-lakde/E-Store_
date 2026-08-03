@@ -13,7 +13,7 @@ public interface AddressService {
 
     Optional<Address> getAddressById(Long id);
 
-    Address updateAddress(Address address);
+    Address updateAddress(Long id, Address address);
 
     void deleteAddress(Long id);
 }

@@ -18,12 +18,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "product")
 public class Product {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(name = "title")
@@ -52,9 +54,8 @@ public class Product {
 
     @ElementCollection
     @CollectionTable(
-        name = "product_sizes",
-        joinColumns = @JoinColumn(name = "product_id")
-    )
+            name = "product_sizes",
+            joinColumns = @JoinColumn(name = "product_id"))
     private Set<Size> sizes = new HashSet<>();
 
     @Column(name = "image_url")
@@ -73,6 +74,7 @@ public class Product {
     @JoinColumn(name = "category_id")
     private Category category;
 
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     public Product() {
@@ -148,8 +150,8 @@ public class Product {
         return discountPercent;
     }
 
-    public void setDiscountPercent(int discountPersent) {
-        this.discountPercent = discountPersent;
+    public void setDiscountPercent(int discountPercent) {
+        this.discountPercent = discountPercent;
     }
 
     public int getQuantity() {
@@ -258,25 +260,25 @@ public class Product {
     public boolean equals(Object obj) {
         if (this == obj)
             return true;
-        if (!(obj instanceof Product))
+        if (obj == null || getClass() != obj.getClass())
             return false;
 
         Product other = (Product) obj;
 
-        return Objects.equals(id, other.id)
-                && Objects.equals(title, other.title)
-                && Objects.equals(description, other.description)
-                && price == other.price
+        return price == other.price
                 && discountedPrice == other.discountedPrice
                 && discountPercent == other.discountPercent
                 && quantity == other.quantity
+                && numRatings == other.numRatings
+                && Objects.equals(id, other.id)
+                && Objects.equals(title, other.title)
+                && Objects.equals(description, other.description)
                 && Objects.equals(brand, other.brand)
                 && Objects.equals(color, other.color)
                 && Objects.equals(sizes, other.sizes)
                 && Objects.equals(imageUrl, other.imageUrl)
                 && Objects.equals(ratings, other.ratings)
                 && Objects.equals(reviews, other.reviews)
-                && numRatings == other.numRatings
                 && Objects.equals(category, other.category)
                 && Objects.equals(createdAt, other.createdAt);
     }
@@ -288,7 +290,7 @@ public class Product {
                 + ", description=" + description
                 + ", price=" + price
                 + ", discountedPrice=" + discountedPrice
-                + ", discountPersent=" + discountPercent
+                + ", discountPercent=" + discountPercent
                 + ", quantity=" + quantity
                 + ", brand=" + brand
                 + ", color=" + color

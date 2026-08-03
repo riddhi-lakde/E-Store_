@@ -1,8 +1,7 @@
 package com.estore.service.impl;
 
-import java.time.LocalDateTime;
 import java.util.List;
-
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -10,60 +9,88 @@ import com.estore.entity.Product;
 import com.estore.repository.ProductRepository;
 import com.estore.service.ProductService;
 
-
 @Service
 public class ProductServiceImpl implements ProductService {
 
-    private ProductRepository productRepository;
+    private final ProductRepository productRepository;
 
-    ProductServiceImpl(ProductRepository productRepository) {
+    public ProductServiceImpl(ProductRepository productRepository) {
         this.productRepository = productRepository;
     }
 
     @Override
-    public Product createProduct(Product product) {
-        product.setCreatedAt(LocalDateTime.now());
+    public Product saveProduct(Product product) {
         return productRepository.save(product);
     }
 
     @Override
-    public Product updateProduct(Long id, Product product) {
+    public List<Product> getAllProducts() {
+        return productRepository.findAll();
+    }
 
-        Product existingProduct = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found"));
+    @Override
+    public Optional<Product> getProductById(Long id) {
+        return productRepository.findById(id);
+    }
 
-        existingProduct.setTitle(product.getTitle());
-        existingProduct.setDescription(product.getDescription());
-        existingProduct.setPrice(product.getPrice());
-        existingProduct.setQuantity(product.getQuantity());
-        existingProduct.setBrand(product.getBrand());
-        existingProduct.setColor(product.getColor());
-        existingProduct.setImageUrl(product.getImageUrl());
-        existingProduct.setCategory(product.getCategory());
-
-        return productRepository.save(existingProduct);
+    @Override
+    public Product updateProduct(Product product) {
+        return productRepository.save(product);
     }
 
     @Override
     public void deleteProduct(Long id) {
-
-        Product product = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found"));
-
-        productRepository.delete(product);
+        productRepository.deleteById(id);
     }
 
     @Override
-    public Product getProductById(Long id) {
-
-        return productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found"));
+    public List<Product> findByCategory(String category) {
+        return productRepository.findByCategory(category);
     }
 
     @Override
-    public List<Product> getAllProducts() {
+    public List<Product> searchProduct(String query) {
+        return productRepository.searchProduct(query);
+    }
 
-        return productRepository.findAll();
+    @Override
+    public List<Product> filterProducts(String category,
+                                        Integer minPrice,
+                                        Integer maxPrice,
+                                        Integer minDiscount,
+                                        String sort) {
+        return productRepository.filterProducts(category,
+                minPrice,
+                maxPrice,
+                minDiscount,
+                sort);
+    }
+
+    @Override
+    public List<Product> findByBrand(String brand) {
+        return productRepository.findByBrand(brand);
+    }
+
+    @Override
+    public List<Product> findByColor(String color) {
+        return productRepository.findByColor(color);
+    }
+
+    @Override
+    public List<Product> findByPriceRange(Integer minPrice,
+                                          Integer maxPrice) {
+        return productRepository.findByPriceRange(minPrice, maxPrice);
+    }
+
+    @Override
+    public List<Product> findByMinimumDiscount(Integer discount) {
+        return productRepository.findByMinimumDiscount(discount);
+    }
+
+    @Override
+    public List<Product> findByCategoryAndBrand(String category,
+                                                String brand) {
+        return productRepository.findByCategoryAndBrand(category, brand);
     }
 
 }

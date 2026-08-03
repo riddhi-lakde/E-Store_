@@ -31,10 +31,10 @@ import jakarta.persistence.Table;
 })
 public class Cart {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "cart_id")
-    private Integer cartId;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "cart_id")
+	private Long cartId;
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
@@ -61,25 +61,24 @@ public class Cart {
     }
 
     // Parameterized Constructor
-    public Cart(Integer cartId, User user, Set<CartItem> cartItems,
-                double totalPrice, LocalDateTime createdTime,
-                int totalItems, int totalDiscountedPrice, int discount) {
+    public Cart(Long cartId, User user, Set<CartItem> cartItems,
+            double totalPrice, LocalDateTime createdTime,
+            int totalItems, int totalDiscountedPrice, int discount) {
+    this.cartId = cartId;
+    this.user = user;
+    this.cartItems = cartItems;
+    this.totalPrice = totalPrice;
+    this.createdTime = createdTime;
+    this.totalItems = totalItems;
+    this.totalDiscountedPrice = totalDiscountedPrice;
+    this.discount = discount;
+}
 
-        this.cartId = cartId;
-        this.user = user;
-        this.cartItems = cartItems;
-        this.totalPrice = totalPrice;
-        this.createdTime = createdTime;
-        this.totalItems = totalItems;
-        this.totalDiscountedPrice = totalDiscountedPrice;
-        this.discount = discount;
-    }
-
-    public Integer getCartId() {
+    public Long getCartId() {
         return cartId;
     }
 
-    public void setCartId(Integer cartId) {
+    public void setCartId(Long cartId) {
         this.cartId = cartId;
     }
 

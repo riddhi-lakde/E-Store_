@@ -5,28 +5,26 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.stereotype.Repository;
 
 import com.estore.entity.Product;
 
-@Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
     // Find products by category
-    @Query("SELECT p FROM Product p WHERE LOWER(p.category.name) = LOWER(:category)")
+    @Query("SELECT p FROM Product p WHERE LOWER(p.category.categoryName) = LOWER(:category)")
     List<Product> findByCategory(@Param("category") String category);
 
-    // Search products
+    // Search products by title, description, brand or category
     @Query("SELECT p FROM Product p " +
            "WHERE LOWER(p.title) LIKE LOWER(CONCAT('%', :query, '%')) " +
            "OR LOWER(p.description) LIKE LOWER(CONCAT('%', :query, '%')) " +
            "OR LOWER(p.brand) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(p.category.name) LIKE LOWER(CONCAT('%', :query, '%'))")
+           "OR LOWER(p.category.categoryName) LIKE LOWER(CONCAT('%', :query, '%'))")
     List<Product> searchProduct(@Param("query") String query);
 
     // Filter products
     @Query("SELECT p FROM Product p " +
-           "WHERE (:category = '' OR LOWER(p.category.name) = LOWER(:category)) " +
+           "WHERE (:category = '' OR LOWER(p.category.categoryName) = LOWER(:category)) " +
            "AND ((:minPrice IS NULL AND :maxPrice IS NULL) " +
            "OR p.discountedPrice BETWEEN :minPrice AND :maxPrice) " +
            "AND (:minDiscount IS NULL OR p.discountPercent >= :minDiscount) " +
@@ -38,6 +36,33 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             @Param("minPrice") Integer minPrice,
             @Param("maxPrice") Integer maxPrice,
             @Param("minDiscount") Integer minDiscount,
-            @Param("sort") String sort
-    );
+            @Param("sort") String sort);
+
+    // Find products by brand
+    @Query("SELECT p FROM Product p WHERE LOWER(p.brand) = LOWER(:brand)")
+    List<Product> findByBrand(@Param("brand") String brand);
+
+    // Find products by color
+    @Query("SELECT p FROM Product p WHERE LOWER(p.color) = LOWER(:color)")
+    List<Product> findByColor(@Param("color") String color);
+
+    // Find products in price range
+    @Query("SELECT p FROM Product p WHERE p.discountedPrice BETWEEN :minPrice AND :maxPrice")
+    List<Product> findByPriceRange(
+            @Param("minPrice") Integer minPrice,
+            @Param("maxPrice") Integer maxPrice);
+
+    // Find products by minimum discount
+    @Query("SELECT p FROM Product p WHERE p.discountPercent >= :discount")
+    List<Product> findByMinimumDiscount(
+            @Param("discount") Integer discount);
+
+    // Find products by category and brand
+    @Query("SELECT p FROM Product p " +
+           "WHERE LOWER(p.category.categoryName) = LOWER(:category) " +
+           "AND LOWER(p.brand) = LOWER(:brand)")
+    List<Product> findByCategoryAndBrand(
+            @Param("category") String category,
+            @Param("brand") String brand);
+
 }

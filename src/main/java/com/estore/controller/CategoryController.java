@@ -1,7 +1,9 @@
 package com.estore.controller;
 
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import com.estore.entity.Category;
@@ -11,16 +13,13 @@ import com.estore.service.CategoryService;
 @RequestMapping("/api/categories")
 public class CategoryController {
 
-    private final CategoryService categoryService;
+    @Autowired
+    private CategoryService categoryService;
 
-    public CategoryController(CategoryService categoryService) {
-        this.categoryService = categoryService;
-    }
-
-    // Create Category
+    // Save Category
     @PostMapping
-    public Category createCategory(@RequestBody Category category) {
-        return categoryService.createCategory(category);
+    public Category saveCategory(@RequestBody Category category) {
+        return categoryService.saveCategory(category);
     }
 
     // Get All Categories
@@ -29,23 +28,38 @@ public class CategoryController {
         return categoryService.getAllCategories();
     }
 
-    // Get Category By ID
+    // Get Category By Id
     @GetMapping("/{id}")
-    public Category getCategoryById(@PathVariable Long id) {
+    public Optional<Category> getCategoryById(@PathVariable Long id) {
         return categoryService.getCategoryById(id);
     }
 
     // Update Category
-    @PutMapping("/{id}")
-    public Category updateCategory(@PathVariable Long id,
-                                   @RequestBody Category category) {
-        return categoryService.updateCategory(id, category);
+    @PutMapping
+    public Category updateCategory(@RequestBody Category category) {
+        return categoryService.updateCategory(category);
     }
 
     // Delete Category
     @DeleteMapping("/{id}")
     public String deleteCategory(@PathVariable Long id) {
         categoryService.deleteCategory(id);
-        return "Category deleted successfully";
+        return "Category Deleted Successfully";
     }
+
+    // Find Category By Name
+    @GetMapping("/name/{categoryName}")
+    public Category findByCategoryName(@PathVariable String categoryName) {
+        return categoryService.findByCategoryName(categoryName);
+    }
+
+    // Find Category By Name And Parent Category
+    @GetMapping("/search")
+    public Category findByCategoryNameAndParentCategory(
+            @RequestParam String categoryName,
+            @RequestParam String parentCategoryName) {
+
+        return categoryService.findByCategoryNameAndParentCategory(categoryName, parentCategoryName);
+    }
+
 }

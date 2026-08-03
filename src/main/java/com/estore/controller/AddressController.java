@@ -13,7 +13,7 @@ import com.estore.service.AddressService;
 @RequestMapping("/api/addresses")
 public class AddressController {
 
-    private final AddressService addressService;
+    private AddressService addressService;
 
     public AddressController(AddressService addressService) {
         this.addressService = addressService;
@@ -38,11 +38,14 @@ public class AddressController {
                       .orElse(ResponseEntity.notFound().build());
     }
 
-    @PutMapping
-    public Address updateAddress(@RequestBody Address address) {
-        return addressService.updateAddress(address);
-    }
+    @PutMapping("/{id}")
+    public ResponseEntity<Address> updateAddress(@PathVariable Long id,
+                                                 @RequestBody Address address) {
 
+        Address updatedAddress = addressService.updateAddress(id, address);
+
+        return ResponseEntity.ok(updatedAddress);
+    }
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteAddress(@PathVariable Long id) {
 

@@ -1,8 +1,7 @@
 package com.estore.service;
 
-
+import java.util.List;
 import java.util.Optional;
-
 
 import com.estore.entity.Cart;
 
@@ -10,11 +9,16 @@ public interface CartService {
 
     Cart saveCart(Cart cart);
 
-    Iterable<Cart> getAllCarts();
+    List<Cart> getAllCarts();
 
-    Optional<Cart> getCartById(Integer id);
+    Optional<Cart> getCartById(Long id);
 
-    String deleteCart(Integer id);
+    Cart updateCart(Long id, Cart cart);
 
-    Cart updateCart(Cart cart);
+    void deleteCart(Long id);
+
+    Cart findByCartId(Long cartId);
+
+    List<Cart> findByUserId(Long userId);
+
 }
