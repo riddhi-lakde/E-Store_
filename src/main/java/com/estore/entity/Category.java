@@ -51,6 +51,7 @@ public class Category {
 
     // Getters and Setters
 
+<<<<<<< HEAD
     public Long getCategoryId() {
         return categoryId;
     }
@@ -117,3 +118,17 @@ public class Category {
     }
 
 }
+=======
+	public void setLevel(int level) {
+		this.level = level;
+	}
+	
+}	
+	
+<<<<<<< HEAD
+	
+
+=======
+}
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git

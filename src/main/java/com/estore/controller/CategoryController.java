@@ -1,5 +1,9 @@
 package com.estore.controller;
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
 import java.util.List;
 import java.util.Optional;
 
@@ -46,6 +50,7 @@ public class CategoryController {
         categoryService.deleteCategory(id);
         return "Category Deleted Successfully";
     }
+<<<<<<< HEAD
 
     // Find Category By Name
     @GetMapping("/name/{categoryName}")
@@ -63,3 +68,11 @@ public class CategoryController {
     }
 
 }
+=======
+<<<<<<< HEAD
+}
+
+=======
+}
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
+>>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
