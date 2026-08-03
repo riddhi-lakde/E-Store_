@@ -10,25 +10,11 @@ import com.estore.entity.Product;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
-<<<<<<< HEAD
-=======
     // Find products by category
-<<<<<<< HEAD
     @Query("SELECT p FROM Product p WHERE LOWER(p.category.categoryName) = LOWER(:category)")
-=======
->>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
-    @Query("SELECT p FROM Product p WHERE LOWER(p.category.name) = LOWER(:category)")
->>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
     List<Product> findByCategory(@Param("category") String category);
 
-<<<<<<< HEAD
     // Search products by title, description, brand or category
-=======
-<<<<<<< HEAD
-=======
-    // Search products
->>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
->>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
     @Query("SELECT p FROM Product p " +
            "WHERE LOWER(p.title) LIKE LOWER(CONCAT('%', :query, '%')) " +
            "OR LOWER(p.description) LIKE LOWER(CONCAT('%', :query, '%')) " +
@@ -36,10 +22,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
            "OR LOWER(p.category.categoryName) LIKE LOWER(CONCAT('%', :query, '%'))")
     List<Product> searchProduct(@Param("query") String query);
 
-<<<<<<< HEAD
-=======
     // Filter products
->>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
     @Query("SELECT p FROM Product p " +
            "WHERE (:category = '' OR LOWER(p.category.categoryName) = LOWER(:category)) " +
            "AND ((:minPrice IS NULL AND :maxPrice IS NULL) " +

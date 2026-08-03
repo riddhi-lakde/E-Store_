@@ -10,11 +10,7 @@ public interface CategoryService {
     Category saveCategory(Category category);
 
     List<Category> getAllCategories();
-<<<<<<< HEAD
-}
-=======
 
-<<<<<<< HEAD
     Optional<Category> getCategoryById(Long categoryId);
 
     Category updateCategory(Category category);
@@ -26,7 +22,3 @@ public interface CategoryService {
     Category findByCategoryNameAndParentCategory(String categoryName, String parentCategoryName);
 
 }
-=======
-}
->>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
->>>>>>> branch 'common_branch' of https://github.com/riddhi-lakde/E-Store_.git
