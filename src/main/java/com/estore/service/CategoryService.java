@@ -2,17 +2,33 @@ package com.estore.service;
 
 import java.util.List;
 
-import com.estore.entity.Category;
+import com.estore.exception.CategoryException;
+import com.estore.request.CategoryRequest;
+import com.estore.request.UpdateCategoryRequest;
+import com.estore.response.CategoryResponse;
 
 public interface CategoryService {
 
-    Category createCategory(Category category);
+    CategoryResponse saveCategory(CategoryRequest request)
+            throws CategoryException;
 
-    Category updateCategory(Long id, Category category);
+    List<CategoryResponse> getAllCategories();
 
-    void deleteCategory(Long id);
+    CategoryResponse getCategoryById(Long id)
+            throws CategoryException;
 
-    Category getCategoryById(Long id);
+    CategoryResponse updateCategory(Long id,
+            UpdateCategoryRequest request)
+            throws CategoryException;
 
-    List<Category> getAllCategories();
+    void deleteCategory(Long id)
+            throws CategoryException;
+
+    CategoryResponse findByCategoryName(String categoryName)
+            throws CategoryException;
+
+    CategoryResponse findByCategoryNameAndParentCategory(
+            String categoryName,
+            String parentCategoryName)
+            throws CategoryException;
 }

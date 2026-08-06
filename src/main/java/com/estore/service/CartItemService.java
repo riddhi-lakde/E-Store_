@@ -1,18 +1,27 @@
 package com.estore.service;
 
-import java.util.Optional;
+import java.util.List;
 
-import com.estore.entity.CartItem;
+import com.estore.exception.CartItemException;
+import com.estore.request.AddCartItemRequest;
+import com.estore.request.UpdateCartItemRequest;
+import com.estore.response.CartItemResponse;
 
 public interface CartItemService {
 
-    CartItem saveCartItem(CartItem cartItem);
+    CartItemResponse saveCartItem(AddCartItemRequest request)
+            throws CartItemException;
 
-    Iterable<CartItem> getAllCartItems();
+    List<CartItemResponse> getAllCartItems();
 
-    Optional<CartItem> getCartItemById(Integer id);
+    CartItemResponse getCartItemById(Integer id)
+            throws CartItemException;
 
-    String deleteCartItem(Integer id);
+    CartItemResponse updateCartItem(
+            Integer id,
+            UpdateCartItemRequest request)
+            throws CartItemException;
 
-    CartItem updateCartItem(CartItem cartItem);
+    void deleteCartItem(Integer id)
+            throws CartItemException;
 }

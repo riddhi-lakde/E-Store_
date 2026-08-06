@@ -1,5 +1,6 @@
 package com.estore.entity;
 
+import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -21,142 +22,164 @@ public class CartItem {
     private Integer cartItemId;
 
     @JsonIgnore
-	@ManyToOne
-	private Cart cart;
+    @ManyToOne
+    private Cart cart;
 
-	@ManyToOne
-	private Product product;
-	
-	private String size;
+    @ManyToOne
+    private Product product;
+
+    private String size;
 
     @Column(name = "quantity")
     private Integer quantity;
 
     @Column(name = "price")
     private double price;
-    
+
+    @Column(name = "discounted_price")
     private int discountedPrice;
 
     @Column(name = "sub_total")
     private double subTotal;
-    
+
+    @Column(name = "user_id")
     private long userId;
 
     // Default Constructor
     public CartItem() {
     }
 
-	public Integer getCartItemId() {
-		return cartItemId;
-	}
+    // Parameterized Constructor
+    public CartItem(Integer cartItemId, Cart cart, Product product, String size,
+                    Integer quantity, double price, int discountedPrice,
+                    double subTotal, long userId) {
+        super();
+        this.cartItemId = cartItemId;
+        this.cart = cart;
+        this.product = product;
+        this.size = size;
+        this.quantity = quantity;
+        this.price = price;
+        this.discountedPrice = discountedPrice;
+        this.subTotal = subTotal;
+        this.userId = userId;
+    }
 
-	public void setCartItemId(Integer cartItemId) {
-		this.cartItemId = cartItemId;
-	}
+    // Getters and Setters
 
-	public Cart getCart() {
-		return cart;
-	}
+    public Integer getCartItemId() {
+        return cartItemId;
+    }
 
-	public void setCart(Cart cart) {
-		this.cart = cart;
-	}
+    public void setCartItemId(Integer cartItemId) {
+        this.cartItemId = cartItemId;
+    }
 
-	public Product getProduct() {
-		return product;
-	}
+    public Cart getCart() {
+        return cart;
+    }
 
-	public void setProduct(Product product) {
-		this.product = product;
-	}
+    public void setCart(Cart cart) {
+        this.cart = cart;
+    }
 
-	public String getSize() {
-		return size;
-	}
+    public Product getProduct() {
+        return product;
+    }
 
-	public void setSize(String size) {
-		this.size = size;
-	}
+    public void setProduct(Product product) {
+        this.product = product;
+    }
 
-	public Integer getQuantity() {
-		return quantity;
-	}
+    public String getSize() {
+        return size;
+    }
 
-	public void setQuantity(Integer quantity) {
-		this.quantity = quantity;
-	}
+    public void setSize(String size) {
+        this.size = size;
+    }
 
-	public double getPrice() {
-		return price;
-	}
+    public Integer getQuantity() {
+        return quantity;
+    }
 
-	public void setPrice(double price) {
-		this.price = price;
-	}
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
 
-	public int getDiscountedPrice() {
-		return discountedPrice;
-	}
+    public double getPrice() {
+        return price;
+    }
 
-	public void setDiscountedPrice(int discountedPrice) {
-		this.discountedPrice = discountedPrice;
-	}
+    public void setPrice(double price) {
+        this.price = price;
+    }
 
-	public double getSubTotal() {
-		return subTotal;
-	}
+    public int getDiscountedPrice() {
+        return discountedPrice;
+    }
 
-	public void setSubTotal(double subTotal) {
-		this.subTotal = subTotal;
-	}
+    public void setDiscountedPrice(int discountedPrice) {
+        this.discountedPrice = discountedPrice;
+    }
 
-	public long getUserId() {
-		return userId;
-	}
+    public double getSubTotal() {
+        return subTotal;
+    }
 
-	public void setUserId(long userId) {
-		this.userId = userId;
-	}
+    public void setSubTotal(double subTotal) {
+        this.subTotal = subTotal;
+    }
 
-	public CartItem(Integer cartItemId, Cart cart, Product product, String size, Integer quantity, double price,
-			int discountedPrice, double subTotal, long userId) {
-		super();
-		this.cartItemId = cartItemId;
-		this.cart = cart;
-		this.product = product;
-		this.size = size;
-		this.quantity = quantity;
-		this.price = price;
-		this.discountedPrice = discountedPrice;
-		this.subTotal = subTotal;
-		this.userId = userId;
-	}
+    public long getUserId() {
+        return userId;
+    }
 
-//	@Override
-//	public int hashCode() {
-//		return Objects.hash(cart, cartItemId, discountedPrice, price, product, quantity, size, subTotal, userId);
-//	}
-//
-//	@Override
-//	public boolean equals(Object obj) {
-//		if (this == obj)
-//			return true;
-//		if (obj == null)
-//			return false;
-//		if (getClass() != obj.getClass())
-//			return false;
-//		CartItem other = (CartItem) obj;
-//		return Objects.equals(cart, other.cart) && Objects.equals(cartItemId, other.cartItemId)
-//				&& discountedPrice == other.discountedPrice
-//				&& Double.doubleToLongBits(price) == Double.doubleToLongBits(other.price)
-//				&& Objects.equals(product, other.product) && Objects.equals(quantity, other.quantity)
-//				&& Objects.equals(size, other.size)
-//				&& Double.doubleToLongBits(subTotal) == Double.doubleToLongBits(other.subTotal)
-//				&& userId == other.userId;
-//	}
+    public void setUserId(long userId) {
+        this.userId = userId;
+    }
 
-   
-    
-    
+    @Override
+    public int hashCode() {
+        return Objects.hash(cartItemId, cart, product, size, quantity,
+                price, discountedPrice, subTotal, userId);
+    }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+
+        if (obj == null)
+            return false;
+
+        if (getClass() != obj.getClass())
+            return false;
+
+        CartItem other = (CartItem) obj;
+
+        return Objects.equals(cartItemId, other.cartItemId)
+                && Objects.equals(cart, other.cart)
+                && Objects.equals(product, other.product)
+                && Objects.equals(size, other.size)
+                && Objects.equals(quantity, other.quantity)
+                && Double.compare(price, other.price) == 0
+                && discountedPrice == other.discountedPrice
+                && Double.compare(subTotal, other.subTotal) == 0
+                && userId == other.userId;
+    }
+
+    @Override
+    public String toString() {
+        return "CartItem [cartItemId=" + cartItemId
+                + ", cart=" + cart
+                + ", product=" + product
+                + ", size=" + size
+                + ", quantity=" + quantity
+                + ", price=" + price
+                + ", discountedPrice=" + discountedPrice
+                + ", subTotal=" + subTotal
+                + ", userId=" + userId
+                + "]";
+    }
 }

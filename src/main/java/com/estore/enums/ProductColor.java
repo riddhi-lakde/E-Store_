@@ -1,4 +1,4 @@
-package com.estore.user.domain;
+package com.estore.enums;
 
 public enum ProductColor {
 	BLACK,
@@ -14,4 +14,5 @@ public enum ProductColor {
     BROWN,
     GOLD,
     SILVER
+
 }

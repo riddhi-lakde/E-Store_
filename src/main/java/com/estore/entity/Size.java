@@ -1,5 +1,8 @@
 package com.estore.entity;
 
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class Size {
 
 	private String name;
@@ -17,6 +20,5 @@ public class Size {
 	public void setQuantity(int quantity) {
 		this.quantity = quantity;
 	}
-	
 	
 }

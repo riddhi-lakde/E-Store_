@@ -1,6 +1,7 @@
-package com.estore.user.domain;
+package com.estore.enums;
 
 public enum OrderStatus {
+
 	PENDING,
     PLACED,
     CONFIRMED,
@@ -8,3 +9,4 @@ public enum OrderStatus {
     DELIVERED,
     CANCELLED
 }
+

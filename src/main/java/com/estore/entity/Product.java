@@ -7,10 +7,12 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
-import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,12 +20,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "product")
 public class Product {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(name = "title")
@@ -38,8 +42,8 @@ public class Product {
     @Column(name = "discounted_price")
     private int discountedPrice;
 
-    @Column(name = "discount_persent")
-    private int discountPersent;
+    @Column(name = "discount_percent")
+    private int discountPercent;
 
     @Column(name = "quantity")
     private int quantity;
@@ -50,18 +54,25 @@ public class Product {
     @Column(name = "color")
     private String color;
 
-    @Embedded
     @ElementCollection
-    @Column(name = "sizes")
+    @CollectionTable(
+            name = "product_sizes",
+            joinColumns = @JoinColumn(name = "product_id"))
     private Set<Size> sizes = new HashSet<>();
 
     @Column(name = "image_url")
     private String imageUrl;
 
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    @OneToMany(mappedBy = "product",
+               cascade = CascadeType.ALL,
+               orphanRemoval = true)
     private List<Rating> ratings = new ArrayList<>();
 
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    @OneToMany(mappedBy = "product",
+               cascade = CascadeType.ALL,
+               orphanRemoval = true)
     private List<Review> reviews = new ArrayList<>();
 
     @Column(name = "num_ratings")
@@ -71,13 +82,14 @@ public class Product {
     @JoinColumn(name = "category_id")
     private Category category;
 
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     public Product() {
     }
 
     public Product(Long id, String title, String description, int price,
-                   int discountedPrice, int discountPersent,
+                   int discountedPrice, int discountPercent,
                    int quantity, String brand, String color,
                    Set<Size> sizes, String imageUrl,
                    List<Rating> ratings, List<Review> reviews,
@@ -89,7 +101,7 @@ public class Product {
         this.description = description;
         this.price = price;
         this.discountedPrice = discountedPrice;
-        this.discountPersent = discountPersent;
+        this.discountPercent = discountPercent;
         this.quantity = quantity;
         this.brand = brand;
         this.color = color;
@@ -142,12 +154,12 @@ public class Product {
         this.discountedPrice = discountedPrice;
     }
 
-    public int getDiscountPersent() {
-        return discountPersent;
+    public int getDiscountPercent() {
+        return discountPercent;
     }
 
-    public void setDiscountPersent(int discountPersent) {
-        this.discountPersent = discountPersent;
+    public void setDiscountPercent(int discountPercent) {
+        this.discountPercent = discountPercent;
     }
 
     public int getQuantity() {
@@ -238,7 +250,7 @@ public class Product {
                 color,
                 createdAt,
                 description,
-                discountPersent,
+                discountPercent,
                 discountedPrice,
                 id,
                 imageUrl,
@@ -256,25 +268,25 @@ public class Product {
     public boolean equals(Object obj) {
         if (this == obj)
             return true;
-        if (!(obj instanceof Product))
+        if (obj == null || getClass() != obj.getClass())
             return false;
 
         Product other = (Product) obj;
 
-        return Objects.equals(id, other.id)
+        return price == other.price
+                && discountedPrice == other.discountedPrice
+                && discountPercent == other.discountPercent
+                && quantity == other.quantity
+                && numRatings == other.numRatings
+                && Objects.equals(id, other.id)
                 && Objects.equals(title, other.title)
                 && Objects.equals(description, other.description)
-                && price == other.price
-                && discountedPrice == other.discountedPrice
-                && discountPersent == other.discountPersent
-                && quantity == other.quantity
                 && Objects.equals(brand, other.brand)
                 && Objects.equals(color, other.color)
                 && Objects.equals(sizes, other.sizes)
                 && Objects.equals(imageUrl, other.imageUrl)
                 && Objects.equals(ratings, other.ratings)
                 && Objects.equals(reviews, other.reviews)
-                && numRatings == other.numRatings
                 && Objects.equals(category, other.category)
                 && Objects.equals(createdAt, other.createdAt);
     }
@@ -286,7 +298,7 @@ public class Product {
                 + ", description=" + description
                 + ", price=" + price
                 + ", discountedPrice=" + discountedPrice
-                + ", discountPersent=" + discountPersent
+                + ", discountPercent=" + discountPercent
                 + ", quantity=" + quantity
                 + ", brand=" + brand
                 + ", color=" + color

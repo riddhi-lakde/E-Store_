@@ -2,17 +2,51 @@ package com.estore.service;
 
 import java.util.List;
 
-import com.estore.entity.Product;
+import com.estore.exception.ProductException;
+import com.estore.request.AddProductRequest;
+import com.estore.request.UpdateProductRequest;
+import com.estore.response.ProductResponse;
 
 public interface ProductService {
 
-    Product createProduct(Product product);
+    ProductResponse saveProduct(AddProductRequest request)
+            throws ProductException;
 
-    Product updateProduct(Long id, Product product);
+    List<ProductResponse> getAllProducts();
 
-    void deleteProduct(Long id);
+    ProductResponse getProductById(Long id)
+            throws ProductException;
 
-    Product getProductById(Long id);
+    ProductResponse updateProduct(Long id,
+            UpdateProductRequest request)
+            throws ProductException;
 
-    List<Product> getAllProducts();
+    void deleteProduct(Long id)
+            throws ProductException;
+
+    List<ProductResponse> findByCategory(String category);
+
+    List<ProductResponse> searchProduct(String query);
+
+    List<ProductResponse> filterProducts(
+            String category,
+            Integer minPrice,
+            Integer maxPrice,
+            Integer minDiscount,
+            String sort);
+
+    List<ProductResponse> findByBrand(String brand);
+
+    List<ProductResponse> findByColor(String color);
+
+    List<ProductResponse> findByPriceRange(
+            Integer minPrice,
+            Integer maxPrice);
+
+    List<ProductResponse> findByMinimumDiscount(
+            Integer discount);
+
+    List<ProductResponse> findByCategoryAndBrand(
+            String category,
+            String brand);
 }

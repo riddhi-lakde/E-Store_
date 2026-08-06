@@ -1,4 +1,4 @@
-package com.estore.user.domain;
+package com.estore.enums;
 
 public enum ProductSubCategory {
 	SHIRT,
@@ -8,4 +8,5 @@ public enum ProductSubCategory {
 	SAREE,
 	KURTA,
 	WATCH
+
 }
