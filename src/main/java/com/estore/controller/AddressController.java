@@ -1,53 +1,56 @@
 package com.estore.controller;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import com.estore.entity.Address;
+import com.estore.request.AddressRequest;
+import com.estore.request.UpdateAddressRequest;
+import com.estore.response.AddressResponse;
 import com.estore.service.AddressService;
 
 @RestController
 @RequestMapping("/api/addresses")
 public class AddressController {
 
-    private AddressService addressService;
+    private final AddressService addressService;
 
     public AddressController(AddressService addressService) {
         this.addressService = addressService;
     }
 
     @PostMapping
-    public Address saveAddress(@RequestBody Address address) {
-        return addressService.saveAddress(address);
+    public ResponseEntity<AddressResponse> saveAddress(
+            @RequestBody AddressRequest request) {
+
+        return ResponseEntity.ok(addressService.saveAddress(request));
     }
 
     @GetMapping
-    public List<Address> getAllAddresses() {
-        return addressService.getAllAddresses();
+    public ResponseEntity<List<AddressResponse>> getAllAddresses() {
+
+        return ResponseEntity.ok(addressService.getAllAddresses());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Address> getAddressById(@PathVariable Long id) {
+    public ResponseEntity<AddressResponse> getAddressById(
+            @PathVariable Long id) {
 
-        Optional<Address> address = addressService.getAddressById(id);
-
-        return address.map(ResponseEntity::ok)
-                      .orElse(ResponseEntity.notFound().build());
+        return ResponseEntity.ok(addressService.getAddressById(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Address> updateAddress(@PathVariable Long id,
-                                                 @RequestBody Address address) {
+    public ResponseEntity<AddressResponse> updateAddress(
+            @PathVariable Long id,
+            @RequestBody UpdateAddressRequest request) {
 
-        Address updatedAddress = addressService.updateAddress(id, address);
-
-        return ResponseEntity.ok(updatedAddress);
+        return ResponseEntity.ok(
+                addressService.updateAddress(id, request));
     }
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteAddress(@PathVariable Long id) {
+    public ResponseEntity<String> deleteAddress(
+            @PathVariable Long id) {
 
         addressService.deleteAddress(id);
 

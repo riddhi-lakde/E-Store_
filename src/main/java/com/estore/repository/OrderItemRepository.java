@@ -1,7 +1,7 @@
 package com.estore.repository;
 
-
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
@@ -9,15 +9,14 @@ import org.springframework.stereotype.Repository;
 import com.estore.entity.OrderItem;
 
 @Repository
-public interface OrderItemRepository extends JpaRepository<OrderItem, Integer> {
+public interface OrderItemRepository
+        extends JpaRepository<OrderItem, Long>{
 
-    // Find by Order Item ID
-    OrderItem findByOrderItemId(Integer orderItemId);
+    Optional<OrderItem> findByOrderItemId(Long orderItemId);
 
-    // Find all items by Order ID
-    List<OrderItem> findByOrderId(Integer orderId);
+    List<OrderItem> findByOrder_Id(Long orderId);
 
-    // Find all items by Product ID
-    List<OrderItem> findByProductId(Integer productId);
+    List<OrderItem> findByProduct_Id(Long productId);
 
 }
+

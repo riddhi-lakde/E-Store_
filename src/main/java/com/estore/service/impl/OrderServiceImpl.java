@@ -1,85 +1,172 @@
 package com.estore.service.impl;
 
+import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
+import com.estore.entity.Address;
 import com.estore.entity.Order;
 import com.estore.entity.User;
+import com.estore.enums.OrderStatus;
+import com.estore.exception.OrderException;
+import com.estore.mapper.OrderMapper;
+import com.estore.repository.AddressRepository;
 import com.estore.repository.OrderRepository;
+import com.estore.repository.UserRepository;
+import com.estore.request.CreateOrderRequest;
+import com.estore.request.UpdateOrderRequest;
+import com.estore.response.OrderResponse;
 import com.estore.service.OrderService;
-import com.estore.user.domain.OrderStatus;
 
 @Service
 public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
+    private final UserRepository userRepository;
+    private final AddressRepository addressRepository;
+    private final OrderMapper orderMapper;
 
-    public OrderServiceImpl(OrderRepository orderRepository) {
+    public OrderServiceImpl(OrderRepository orderRepository,
+                            UserRepository userRepository,
+                            AddressRepository addressRepository,
+                            OrderMapper orderMapper) {
+
         this.orderRepository = orderRepository;
+        this.userRepository = userRepository;
+        this.addressRepository = addressRepository;
+        this.orderMapper = orderMapper;
     }
-
     @Override
-    public Order saveOrder(Order order) {
-        return orderRepository.save(order);
-    }
+    public OrderResponse createOrder(CreateOrderRequest request) {
 
-    @Override
-    public List<Order> getAllOrders() {
-        return orderRepository.findAll();
-    }
-
-    @Override
-    public Optional<Order> getOrderById(Long id) {
-        return orderRepository.findById(id);
-    }
-
-    @Override
-    public Order updateOrder(Long id, Order order) {
-
-        Order existingOrder = orderRepository.findById(id)
+        User user = userRepository.findById(request.getUserId())
                 .orElseThrow(() ->
-                        new RuntimeException("Order not found with id : " + id));
+                        new OrderException("User not found with id : "
+                                + request.getUserId()));
 
-        existingOrder.setOrderId(order.getOrderId());
-        existingOrder.setUser(order.getUser());
-        existingOrder.setOrderItems(order.getOrderItems());
-        existingOrder.setOrderDate(order.getOrderDate());
-        existingOrder.setDeliveryDate(order.getDeliveryDate());
-        existingOrder.setShippingAddress(order.getShippingAddress());
-        existingOrder.setTotalAmount(order.getTotalAmount());
-        existingOrder.setTotalDiscountedPrice(order.getTotalDiscountedPrice());
-        existingOrder.setDiscount(order.getDiscount());
-        existingOrder.setOrderStatus(order.getOrderStatus());
-        existingOrder.setTotalItem(order.getTotalItem());
-        existingOrder.setCreatedAt(order.getCreatedAt());
+        Address address = addressRepository.findById(request.getAddressId())
+                .orElseThrow(() ->
+                        new OrderException("Address not found with id : "
+                                + request.getAddressId()));
 
-        return orderRepository.save(existingOrder);
+        Order order = new Order();
+
+        order.setUser(user);
+
+        order.setShippingAddress(address);
+
+        order.setOrderId(
+                UUID.randomUUID()
+                        .toString()
+                        .replace("-", "")
+                        .substring(0, 10)
+                        .toUpperCase());
+
+        order.setOrderDate(LocalDateTime.now());
+
+        order.setCreatedAt(LocalDateTime.now());
+
+        order.setOrderStatus(OrderStatus.PLACED);
+
+        order.setTotalAmount(0.0);
+
+        order.setDiscount(0);
+
+        order.setTotalDiscountedPrice(0);
+
+        order.setTotalItem(0);
+
+        Order savedOrder = orderRepository.save(order);
+
+        return orderMapper.toResponse(savedOrder);
+
     }
+    @Override
+    public List<OrderResponse> getAllOrders() {
 
+        return orderRepository.findAll()
+                .stream()
+                .map(orderMapper::toResponse)
+                .toList();
+
+    }    @Override
+    public OrderResponse getOrderById(Long id) {
+
+        Order order = orderRepository.findById(id)
+                .orElseThrow(() ->
+                        new OrderException(
+                                "Order not found with id : " + id));
+
+        return orderMapper.toResponse(order);
+
+    }
+    @Override
+    public OrderResponse updateOrder(Long id, UpdateOrderRequest request) {
+
+        Order order = orderRepository.findById(id)
+                .orElseThrow(() ->
+                        new OrderException("Order not found with id : " + id));
+
+        order.setOrderStatus(request.getOrderStatus());
+
+        if (request.getOrderStatus() == OrderStatus.DELIVERED) {
+            order.setDeliveryDate(LocalDateTime.now());
+        }
+
+        Order updatedOrder = orderRepository.save(order);
+
+        return orderMapper.toResponse(updatedOrder);
+    }
     @Override
     public void deleteOrder(Long id) {
-        orderRepository.deleteById(id);
-    }
 
-    @Override
-    public Optional<Order> findByOrderId(String orderId) {
-        return orderRepository.findByOrderId(orderId);
-    }
+        Order order = orderRepository.findById(id)
+                .orElseThrow(() ->
+                        new OrderException("Order not found with id : " + id));
 
-    @Override
-    public List<Order> findByUser(User user) {
-        return orderRepository.findByUser(user);
+        orderRepository.delete(order);
     }
-
     @Override
-    public List<Order> findByOrderStatus(OrderStatus orderStatus) {
-        return orderRepository.findByOrderStatus(orderStatus);
+    public OrderResponse findByOrderId(String orderId) {
+
+        Order order = orderRepository.findByOrderId(orderId)
+                .orElseThrow(() ->
+                        new OrderException("Order not found with Order Id : " + orderId));
+
+        return orderMapper.toResponse(order);
     }
-
     @Override
-    public List<Order> findByUserOrderByCreatedAtDesc(User user) {
-        return orderRepository.findByUserOrderByCreatedAtDesc(user);
+    public List<OrderResponse> findByUser(Long userId) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new OrderException("User not found with id : " + userId));
+
+        return orderRepository.findByUser(user)
+                .stream()
+                .map(orderMapper::toResponse)
+                .toList();
+    }
+    @Override
+    public List<OrderResponse> findByOrderStatus(OrderStatus status) {
+
+        return orderRepository.findByOrderStatus(status)
+                .stream()
+                .map(orderMapper::toResponse)
+                .toList();
+    }
+    @Override
+    public List<OrderResponse> findOrderHistory(Long userId) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new OrderException("User not found with id : " + userId));
+
+        return orderRepository.findByUserOrderByCreatedAtDesc(user)
+                .stream()
+                .map(orderMapper::toResponse)
+                .toList();
     }
 }

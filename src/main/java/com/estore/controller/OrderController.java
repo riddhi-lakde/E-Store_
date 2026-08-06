@@ -1,15 +1,19 @@
 package com.estore.controller;
 
 import java.util.List;
-import java.util.Optional;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.estore.entity.Order;
-import com.estore.entity.User;
+import com.estore.enums.OrderStatus;
+import com.estore.exception.OrderException;
+import com.estore.request.CreateOrderRequest;
+import com.estore.request.UpdateOrderRequest;
+import com.estore.response.OrderResponse;
 import com.estore.service.OrderService;
-import com.estore.user.domain.OrderStatus;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/orders")
@@ -21,63 +25,105 @@ public class OrderController {
         this.orderService = orderService;
     }
 
+    // Create Order
     @PostMapping
-    public Order saveOrder(@RequestBody Order order) {
-        return orderService.saveOrder(order);
+    public ResponseEntity<OrderResponse> createOrder(
+            @Valid @RequestBody CreateOrderRequest request)
+            throws OrderException {
+
+        OrderResponse response = orderService.createOrder(request);
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
+    // Get All Orders
     @GetMapping
-    public List<Order> getAllOrders() {
-        return orderService.getAllOrders();
+    public ResponseEntity<List<OrderResponse>> getAllOrders() {
+
+        List<OrderResponse> response = orderService.getAllOrders();
+
+        return ResponseEntity.ok(response);
     }
 
+    // Get Order By Id
     @GetMapping("/{id}")
-    public ResponseEntity<Order> getOrderById(@PathVariable Long id) {
+    public ResponseEntity<OrderResponse> getOrderById(
+            @PathVariable Long id)
+            throws OrderException {
 
-        Optional<Order> order = orderService.getOrderById(id);
+        OrderResponse response = orderService.getOrderById(id);
 
-        return order.map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        return ResponseEntity.ok(response);
     }
 
+    // Update Order Status
     @PutMapping("/{id}")
-    public ResponseEntity<Order> updateOrder(@PathVariable Long id,
-                                             @RequestBody Order order) {
+    public ResponseEntity<OrderResponse> updateOrder(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateOrderRequest request)
+            throws OrderException {
 
-        Order updatedOrder = orderService.updateOrder(id, order);
+        OrderResponse response =
+                orderService.updateOrder(id, request);
 
-        return ResponseEntity.ok(updatedOrder);
+        return ResponseEntity.ok(response);
     }
 
+    // Delete Order
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteOrder(@PathVariable Long id) {
+    public ResponseEntity<String> deleteOrder(
+            @PathVariable Long id)
+            throws OrderException {
 
         orderService.deleteOrder(id);
 
         return ResponseEntity.ok("Order deleted successfully");
     }
 
-    @GetMapping("/orderId/{orderId}")
-    public ResponseEntity<Order> findByOrderId(@PathVariable String orderId) {
+    // Find Order By Order Id
+    @GetMapping("/order/{orderId}")
+    public ResponseEntity<OrderResponse> findByOrderId(
+            @PathVariable String orderId)
+            throws OrderException {
 
-        Optional<Order> order = orderService.findByOrderId(orderId);
+        OrderResponse response =
+                orderService.findByOrderId(orderId);
 
-        return order.map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/user")
-    public List<Order> findByUser(@RequestBody User user) {
-        return orderService.findByUser(user);
+    // Get Orders Of User
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<OrderResponse>> findByUser(
+            @PathVariable Long userId)
+            throws OrderException {
+
+        List<OrderResponse> response =
+                orderService.findByUser(userId);
+
+        return ResponseEntity.ok(response);
     }
 
+    // Get Orders By Status
     @GetMapping("/status/{status}")
-    public List<Order> findByOrderStatus(@PathVariable OrderStatus status) {
-        return orderService.findByOrderStatus(status);
+    public ResponseEntity<List<OrderResponse>> findByStatus(
+            @PathVariable OrderStatus status) {
+
+        List<OrderResponse> response =
+                orderService.findByOrderStatus(status);
+
+        return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/history")
-    public List<Order> findByUserOrderByCreatedAtDesc(@RequestBody User user) {
-        return orderService.findByUserOrderByCreatedAtDesc(user);
+    // User Order History
+    @GetMapping("/history/{userId}")
+    public ResponseEntity<List<OrderResponse>> orderHistory(
+            @PathVariable Long userId)
+            throws OrderException {
+
+        List<OrderResponse> response =
+                orderService.findOrderHistory(userId);
+
+        return ResponseEntity.ok(response);
     }
 }

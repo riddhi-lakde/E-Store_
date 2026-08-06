@@ -1,5 +1,7 @@
 package com.estore.request;
 
+import com.estore.enums.UserRole;
+
 public class RegisterUserRequest {
 
     private String firstName;
@@ -7,8 +9,17 @@ public class RegisterUserRequest {
     private String email;
     private String password;
     private String mobile;
+    private UserRole role;
 
-    public RegisterUserRequest() {
+    public UserRole getRole() {
+		return role;
+	}
+
+	public void setRole(UserRole role) {
+		this.role = role;
+	}
+
+	public RegisterUserRequest() {
     }
 
     public RegisterUserRequest(String firstName, String lastName,

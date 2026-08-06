@@ -5,6 +5,7 @@ import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -19,29 +20,34 @@ public class OrderItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer orderItemId;
-
-    @JsonIgnore
+    @Column(name = "order_item_id")
+    private Long orderItemId;
+    //@JsonIgnore
     @ManyToOne
     @JoinColumn(name = "order_id")
     private Order order;
 
+    //@JsonIgnore
     @ManyToOne
     @JoinColumn(name = "product_id")
     private Product product;
-
+	@JsonIgnore
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
 
+    @Column(length = 20)
     private String size;
 
     private int quantity;
 
+    @Column(nullable = false)
     private double price;
 
+    @Column(name = "discounted_price")
     private double discountedPrice;
 
+    @Column(name = "delivery_date")
     private LocalDateTime deliveryDate;
 
     public OrderItem() {
@@ -60,11 +66,11 @@ public class OrderItem {
         this.deliveryDate = deliveryDate;
     }
 
-    public Integer getOrderItemId() {
+    public Long getOrderItemId() {
         return orderItemId;
     }
 
-    public void setOrderItemId(Integer orderItemId) {
+    public void setOrderItemId(Long orderItemId) {
         this.orderItemId = orderItemId;
     }
 
@@ -160,14 +166,14 @@ public class OrderItem {
 
     @Override
     public String toString() {
-        return "OrderItem [orderItemId=" + orderItemId +
-                ", order=" + (order != null ? order.getOrderId() : null) +
-                ", product=" + (product != null ? product.getId() : null) +
-                ", user=" + (user != null ? user.getId() : null) +
-                ", size=" + size +
-                ", quantity=" + quantity +
-                ", price=" + price +
-                ", discountedPrice=" + discountedPrice +
-                ", deliveryDate=" + deliveryDate + "]";
+        return "OrderItem [orderItemId=" + orderItemId
+                + ", order=" + (order != null ? order.getOrderId() : null)
+                + ", product=" + (product != null ? product.getId() : null)
+                + ", user=" + (user != null ? user.getId() : null)
+                + ", size=" + size
+                + ", quantity=" + quantity
+                + ", price=" + price
+                + ", discountedPrice=" + discountedPrice
+                + ", deliveryDate=" + deliveryDate + "]";
     }
 }

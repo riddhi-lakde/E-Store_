@@ -4,62 +4,77 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.estore.entity.Category;
+import com.estore.request.CategoryRequest;
+import com.estore.request.UpdateCategoryRequest;
+import com.estore.response.CategoryResponse;
 import com.estore.service.CategoryService;
-
 @RestController
 @RequestMapping("/api/categories")
 public class CategoryController {
 
-    @Autowired
-    private CategoryService categoryService;
+    private final CategoryService categoryService;
 
-    // Save Category
+    public CategoryController(CategoryService categoryService) {
+        this.categoryService = categoryService;
+    }
+
     @PostMapping
-    public Category saveCategory(@RequestBody Category category) {
-        return categoryService.saveCategory(category);
+    public ResponseEntity<CategoryResponse> saveCategory(
+            @RequestBody CategoryRequest request) {
+
+        return ResponseEntity.ok(categoryService.saveCategory(request));
     }
 
-    // Get All Categories
     @GetMapping
-    public List<Category> getAllCategories() {
-        return categoryService.getAllCategories();
+    public ResponseEntity<List<CategoryResponse>> getAllCategories() {
+
+        return ResponseEntity.ok(categoryService.getAllCategories());
     }
 
-    // Get Category By Id
     @GetMapping("/{id}")
-    public Optional<Category> getCategoryById(@PathVariable Long id) {
-        return categoryService.getCategoryById(id);
+    public ResponseEntity<CategoryResponse> getCategoryById(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(categoryService.getCategoryById(id));
     }
 
-    // Update Category
-    @PutMapping
-    public Category updateCategory(@RequestBody Category category) {
-        return categoryService.updateCategory(category);
+    @PutMapping("/{id}")
+    public ResponseEntity<CategoryResponse> updateCategory(
+            @PathVariable Long id,
+            @RequestBody UpdateCategoryRequest request) {
+
+        return ResponseEntity.ok(
+                categoryService.updateCategory(id, request));
     }
 
-    // Delete Category
     @DeleteMapping("/{id}")
-    public String deleteCategory(@PathVariable Long id) {
+    public ResponseEntity<String> deleteCategory(
+            @PathVariable Long id) {
+
         categoryService.deleteCategory(id);
-        return "Category Deleted Successfully";
+
+        return ResponseEntity.ok("Category deleted successfully");
     }
 
-    // Find Category By Name
     @GetMapping("/name/{categoryName}")
-    public Category findByCategoryName(@PathVariable String categoryName) {
-        return categoryService.findByCategoryName(categoryName);
+    public ResponseEntity<CategoryResponse> findByCategoryName(
+            @PathVariable String categoryName) {
+
+        return ResponseEntity.ok(
+                categoryService.findByCategoryName(categoryName));
     }
 
-    // Find Category By Name And Parent Category
     @GetMapping("/search")
-    public Category findByCategoryNameAndParentCategory(
+    public ResponseEntity<CategoryResponse> findByCategoryNameAndParentCategory(
             @RequestParam String categoryName,
             @RequestParam String parentCategoryName) {
 
-        return categoryService.findByCategoryNameAndParentCategory(categoryName, parentCategoryName);
+        return ResponseEntity.ok(
+                categoryService.findByCategoryNameAndParentCategory(
+                        categoryName, parentCategoryName));
     }
-
 }

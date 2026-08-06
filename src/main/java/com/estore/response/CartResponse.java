@@ -1,48 +1,79 @@
 package com.estore.response;
 
+import java.time.LocalDateTime;
+
 public class CartResponse {
-		
-	private Long id;
-	private int totalItems;
-	private int TotalPrice;
-	
-	
-	public CartResponse(Long id, int totalItems, int totalPrice) {
-		
-		this.id = id;
-		this.totalItems = totalItems;
-		TotalPrice = totalPrice;
-	}
 
+    private Long cartId;
 
-	public Long getId() {
-		return id;
-	}
+    private Long userId;
 
+    private int totalItems;
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    private double totalPrice;
 
+    private int totalDiscountedPrice;
 
-	public int getTotalItems() {
-		return totalItems;
-	}
+    private int discount;
 
+    private LocalDateTime createdTime;
 
-	public void setTotalItems(int totalItems) {
-		this.totalItems = totalItems;
-	}
+    public CartResponse() {
+    }
 
+    public Long getCartId() {
+        return cartId;
+    }
 
-	public int getTotalPrice() {
-		return TotalPrice;
-	}
+    public void setCartId(Long cartId) {
+        this.cartId = cartId;
+    }
 
+    public Long getUserId() {
+        return userId;
+    }
 
-	public void setTotalPrice(int totalPrice) {
-		TotalPrice = totalPrice;
-	}
-	
-	
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public int getTotalItems() {
+        return totalItems;
+    }
+
+    public void setTotalItems(int totalItems) {
+        this.totalItems = totalItems;
+    }
+
+    public double getTotalPrice() {
+        return totalPrice;
+    }
+
+    public void setTotalPrice(double totalPrice) {
+        this.totalPrice = totalPrice;
+    }
+
+    public int getTotalDiscountedPrice() {
+        return totalDiscountedPrice;
+    }
+
+    public void setTotalDiscountedPrice(int totalDiscountedPrice) {
+        this.totalDiscountedPrice = totalDiscountedPrice;
+    }
+
+    public int getDiscount() {
+        return discount;
+    }
+
+    public void setDiscount(int discount) {
+        this.discount = discount;
+    }
+
+    public LocalDateTime getCreatedTime() {
+        return createdTime;
+    }
+
+    public void setCreatedTime(LocalDateTime createdTime) {
+        this.createdTime = createdTime;
+    }
 }

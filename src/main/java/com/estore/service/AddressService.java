@@ -1,19 +1,27 @@
 package com.estore.service;
 
 import java.util.List;
-import java.util.Optional;
 
-import com.estore.entity.Address;
+import com.estore.exception.AddressException;
+import com.estore.request.AddressRequest;
+import com.estore.request.UpdateAddressRequest;
+import com.estore.response.AddressResponse;
 
 public interface AddressService {
 
-    Address saveAddress(Address address);
+    AddressResponse saveAddress(AddressRequest request)
+            throws AddressException;
 
-    List<Address> getAllAddresses();
+    List<AddressResponse> getAllAddresses();
 
-    Optional<Address> getAddressById(Long id);
+    AddressResponse getAddressById(Long id)
+            throws AddressException;
 
-    Address updateAddress(Long id, Address address);
+    AddressResponse updateAddress(Long id,
+            UpdateAddressRequest request)
+            throws AddressException;
 
-    void deleteAddress(Long id);
+    void deleteAddress(Long id)
+            throws AddressException;
+
 }

@@ -1,12 +1,15 @@
 package com.estore.controller;
 
 import java.util.List;
-import java.util.Optional;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.estore.entity.Cart;
+import com.estore.exception.CartException;
+import com.estore.request.AddCartRequest;
+import com.estore.request.UpdateCartRequest;
+import com.estore.response.CartResponse;
 import com.estore.service.CartService;
 
 @RestController
@@ -19,56 +22,96 @@ public class CartController {
         this.cartService = cartService;
     }
 
+    // ===========================
+    // Create Cart
+    // ===========================
     @PostMapping
-    public Cart saveCart(@RequestBody Cart cart) {
-        return cartService.saveCart(cart);
+    public ResponseEntity<CartResponse> saveCart(
+            @RequestBody AddCartRequest request)
+            throws CartException {
+
+        CartResponse response = cartService.saveCart(request);
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
+    // ===========================
+    // Get All Carts
+    // ===========================
     @GetMapping
-    public List<Cart> getAllCarts() {
-        return cartService.getAllCarts();
+    public ResponseEntity<List<CartResponse>> getAllCarts() {
+
+        List<CartResponse> response = cartService.getAllCarts();
+
+        return ResponseEntity.ok(response);
     }
 
+    // ===========================
+    // Get Cart By Id
+    // ===========================
     @GetMapping("/{id}")
-    public ResponseEntity<Cart> getCartById(@PathVariable Long id) {
+    public ResponseEntity<CartResponse> getCartById(
+            @PathVariable Long id)
+            throws CartException {
 
-        Optional<Cart> cart = cartService.getCartById(id);
+        CartResponse response = cartService.getCartById(id);
 
-        return cart.map(ResponseEntity::ok)
-                   .orElse(ResponseEntity.notFound().build());
+        return ResponseEntity.ok(response);
     }
 
+    // ===========================
+    // Update Cart
+    // ===========================
     @PutMapping("/{id}")
-    public ResponseEntity<Cart> updateCart(@PathVariable Long id,
-                                           @RequestBody Cart cart) {
+    public ResponseEntity<CartResponse> updateCart(
+            @PathVariable Long id,
+            @RequestBody UpdateCartRequest request)
+            throws CartException {
 
-        Cart updatedCart = cartService.updateCart(id, cart);
+        CartResponse response =
+                cartService.updateCart(id, request);
 
-        return ResponseEntity.ok(updatedCart);
+        return ResponseEntity.ok(response);
     }
 
+    // ===========================
+    // Delete Cart
+    // ===========================
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteCart(@PathVariable Long id) {
+    public ResponseEntity<String> deleteCart(
+            @PathVariable Long id)
+            throws CartException {
 
         cartService.deleteCart(id);
 
-        return ResponseEntity.ok("Cart deleted successfully");
+        return ResponseEntity.ok("Cart deleted successfully.");
     }
 
+    // ===========================
+    // Find Cart By Cart Id
+    // ===========================
     @GetMapping("/cart/{cartId}")
-    public ResponseEntity<Cart> findByCartId(@PathVariable Long cartId) {
+    public ResponseEntity<CartResponse> findByCartId(
+            @PathVariable Long cartId)
+            throws CartException {
 
-        Cart cart = cartService.findByCartId(cartId);
+        CartResponse response =
+                cartService.findByCartId(cartId);
 
-        if (cart == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok(cart);
+        return ResponseEntity.ok(response);
     }
 
+    // ===========================
+    // Find Cart By User Id
+    // ===========================
     @GetMapping("/user/{userId}")
-    public List<Cart> findByUserId(@PathVariable Long userId) {
-        return cartService.findByUserId(userId);
+    public ResponseEntity<List<CartResponse>> findByUserId(
+            @PathVariable Long userId) {
+
+        List<CartResponse> response =
+                cartService.findByUserId(userId);
+
+        return ResponseEntity.ok(response);
     }
+
 }

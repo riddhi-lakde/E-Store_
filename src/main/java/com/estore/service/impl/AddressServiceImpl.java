@@ -1,58 +1,127 @@
 package com.estore.service.impl;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
 import com.estore.entity.Address;
+import com.estore.entity.User;
+import com.estore.exception.AddressException;
+import com.estore.exception.UserException;
 import com.estore.repository.AddressRepository;
+import com.estore.repository.UserRepository;
+import com.estore.request.AddressRequest;
+import com.estore.request.UpdateAddressRequest;
+import com.estore.response.AddressResponse;
 import com.estore.service.AddressService;
 
 @Service
 public class AddressServiceImpl implements AddressService {
 
     private final AddressRepository addressRepository;
+    private final UserRepository userRepository;
 
-    public AddressServiceImpl(AddressRepository addressRepository) {
+    public AddressServiceImpl(AddressRepository addressRepository,
+                              UserRepository userRepository) {
         this.addressRepository = addressRepository;
+        this.userRepository = userRepository;
     }
 
     @Override
-    public Address saveAddress(Address address) {
-        return addressRepository.save(address);
+    public AddressResponse saveAddress(AddressRequest request)
+            throws AddressException {
+
+        User user = userRepository.findById(request.getUserId())
+                .orElseThrow(() ->
+                        new UserException("User not found"));
+
+        Address address = new Address();
+
+        address.setHouseNo(request.getHouseNo());
+        address.setStreet(request.getStreet());
+        address.setCity(request.getCity());
+        address.setState(request.getState());
+        address.setCountry(request.getCountry());
+        address.setPincode(request.getPincode());
+        address.setMobile(request.getMobile());
+        address.setUser(user);
+
+        Address savedAddress = addressRepository.save(address);
+
+        return mapToResponse(savedAddress);
     }
 
     @Override
-    public List<Address> getAllAddresses() {
-        return addressRepository.findAll();
+    public List<AddressResponse> getAllAddresses() {
+
+        return addressRepository.findAll()
+                .stream()
+                .map(this::mapToResponse)
+                .toList();
     }
 
     @Override
-    public Optional<Address> getAddressById(Long id) {
-        return addressRepository.findById(id);
+    public AddressResponse getAddressById(Long id)
+            throws AddressException {
+
+        Address address = addressRepository.findById(id)
+                .orElseThrow(() ->
+                        new AddressException("Address not found"));
+
+        return mapToResponse(address);
     }
 
     @Override
-    public Address updateAddress(Long id, Address address) {
+    public AddressResponse updateAddress(Long id,
+                                         UpdateAddressRequest request)
+            throws AddressException {
 
-        Address existingAddress = addressRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Address not found with id: " + id));
+        Address address = addressRepository.findById(id)
+                .orElseThrow(() ->
+                        new AddressException("Address not found"));
 
-        existingAddress.setHouseNo(address.getHouseNo());
-        existingAddress.setStreet(address.getStreet());
-        existingAddress.setCity(address.getCity());
-        existingAddress.setState(address.getState());
-        existingAddress.setCountry(address.getCountry());
-        existingAddress.setPincode(address.getPincode());
-        existingAddress.setMobile(address.getMobile());
-        existingAddress.setUser(address.getUser());
+        User user = userRepository.findById(request.getUserId())
+                .orElseThrow(() ->
+                        new UserException("User not found"));
 
-        return addressRepository.save(existingAddress);
+        address.setHouseNo(request.getHouseNo());
+        address.setStreet(request.getStreet());
+        address.setCity(request.getCity());
+        address.setState(request.getState());
+        address.setCountry(request.getCountry());
+        address.setPincode(request.getPincode());
+        address.setMobile(request.getMobile());
+        address.setUser(user);
+
+        Address updatedAddress = addressRepository.save(address);
+
+        return mapToResponse(updatedAddress);
     }
 
     @Override
-    public void deleteAddress(Long id) {
-        addressRepository.deleteById(id);
+    public void deleteAddress(Long id)
+            throws AddressException {
+
+        Address address = addressRepository.findById(id)
+                .orElseThrow(() ->
+                        new AddressException("Address not found"));
+
+        addressRepository.delete(address);
+    }
+
+    private AddressResponse mapToResponse(Address address) {
+
+        AddressResponse response = new AddressResponse();
+
+        response.setAddressId(address.getAddressId());
+        response.setHouseNo(address.getHouseNo());
+        response.setStreet(address.getStreet());
+        response.setCity(address.getCity());
+        response.setState(address.getState());
+        response.setCountry(address.getCountry());
+        response.setPincode(address.getPincode());
+        response.setMobile(address.getMobile());
+
+        return response;
     }
 }

@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 
 import com.estore.entity.Order;
 import com.estore.entity.User;
-import com.estore.user.domain.OrderStatus;
+import com.estore.enums.OrderStatus;
 
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Long> {
@@ -20,4 +20,5 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByOrderStatus(OrderStatus orderStatus);
 
     List<Order> findByUserOrderByCreatedAtDesc(User user);
+
 }

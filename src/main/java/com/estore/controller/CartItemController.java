@@ -1,61 +1,82 @@
 package com.estore.controller;
 
 import java.util.List;
-import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.estore.entity.Cart;
-import com.estore.entity.CartItem;
-import com.estore.entity.Product;
+import com.estore.exception.CartItemException;
+import com.estore.request.AddCartItemRequest;
+import com.estore.request.UpdateCartItemRequest;
+import com.estore.response.CartItemResponse;
 import com.estore.service.CartItemService;
 
 @RestController
-@RequestMapping("/cart-items")
+@RequestMapping("/api/cart-items")
 public class CartItemController {
 
-    @Autowired
-    private CartItemService cartItemService;
+    private final CartItemService cartItemService;
 
+    public CartItemController(CartItemService cartItemService) {
+        this.cartItemService = cartItemService;
+    }
+
+    // Add Cart Item
     @PostMapping
-    public CartItem saveCartItem(@RequestBody CartItem cartItem) {
+    public ResponseEntity<CartItemResponse> saveCartItem(
+            @RequestBody AddCartItemRequest request)
+            throws CartItemException {
 
-        return cartItemService.saveCartItem(cartItem);
+        CartItemResponse response =
+                cartItemService.saveCartItem(request);
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
+    // Get All Cart Items
     @GetMapping
-    public List<CartItem> getAllCartItems() {
+    public ResponseEntity<List<CartItemResponse>> getAllCartItems() {
 
-        return cartItemService.getAllCartItems();
+        List<CartItemResponse> response =
+                cartItemService.getAllCartItems();
+
+        return ResponseEntity.ok(response);
     }
 
+    // Get Cart Item By Id
     @GetMapping("/{id}")
-    public Optional<CartItem> getCartItemById(@PathVariable Integer id) {
+    public ResponseEntity<CartItemResponse> getCartItemById(
+            @PathVariable Integer id)
+            throws CartItemException {
 
-        return cartItemService.getCartItemById(id);
+        CartItemResponse response =
+                cartItemService.getCartItemById(id);
+
+        return ResponseEntity.ok(response);
     }
 
-    @PutMapping
-    public CartItem updateCartItem(@RequestBody CartItem cartItem) {
+    // Update Cart Item
+    @PutMapping("/{id}")
+    public ResponseEntity<CartItemResponse> updateCartItem(
+            @PathVariable Integer id,
+            @RequestBody UpdateCartItemRequest request)
+            throws CartItemException {
 
-        return cartItemService.updateCartItem(cartItem);
+        CartItemResponse response =
+                cartItemService.updateCartItem(id, request);
+
+        return ResponseEntity.ok(response);
     }
 
+    // Delete Cart Item
     @DeleteMapping("/{id}")
-    public String deleteCartItem(@PathVariable Integer id) {
+    public ResponseEntity<String> deleteCartItem(
+            @PathVariable Integer id)
+            throws CartItemException {
 
-        return cartItemService.deleteCartItem(id);
+        cartItemService.deleteCartItem(id);
+
+        return ResponseEntity.ok("Cart Item Deleted Successfully");
     }
-
-    @GetMapping("/check")
-    public CartItem isCartItemExist(
-            @RequestParam Cart cart,
-            @RequestParam Product product,
-            @RequestParam String size,
-            @RequestParam Long userId) {
-
-        return cartItemService.isCartItemExist(cart, product, size, userId);
-    }
-
 }

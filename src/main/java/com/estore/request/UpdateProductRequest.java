@@ -6,7 +6,6 @@ import com.estore.entity.Size;
 
 public class UpdateProductRequest {
 
-    private Long id;
     private String title;
     private String description;
     private int price;
@@ -20,33 +19,6 @@ public class UpdateProductRequest {
     private Long categoryId;
 
     public UpdateProductRequest() {
-    }
-
-    public UpdateProductRequest(Long id, String title, String description,
-            int price, int discountedPrice, int discountPercent,
-            int quantity, String brand, String color,
-            Set<Size> sizes, String imageUrl, Long categoryId) {
-
-        this.id = id;
-        this.title = title;
-        this.description = description;
-        this.price = price;
-        this.discountedPrice = discountedPrice;
-        this.discountPercent = discountPercent;
-        this.quantity = quantity;
-        this.brand = brand;
-        this.color = color;
-        this.sizes = sizes;
-        this.imageUrl = imageUrl;
-        this.categoryId = categoryId;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getTitle() {
