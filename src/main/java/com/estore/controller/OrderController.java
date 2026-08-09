@@ -4,11 +4,13 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import com.estore.enums.OrderStatus;
-import com.estore.exception.OrderException;
 import com.estore.request.CreateOrderRequest;
+import com.estore.request.PaymentUpdateRequest;
 import com.estore.request.UpdateOrderRequest;
 import com.estore.response.OrderResponse;
 import com.estore.service.OrderService;
@@ -25,105 +27,154 @@ public class OrderController {
         this.orderService = orderService;
     }
 
-    // Create Order
+    // =====================================================
+    // CREATE ORDER
+    // =====================================================
+
     @PostMapping
+    @PreAuthorize("hasRole('CUSTOMER')")
     public ResponseEntity<OrderResponse> createOrder(
-            @Valid @RequestBody CreateOrderRequest request)
-            throws OrderException {
+            Authentication authentication,
+            @Valid @RequestBody CreateOrderRequest request) {
 
-        OrderResponse response = orderService.createOrder(request);
-
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
-    }
-
-    // Get All Orders
-    @GetMapping
-    public ResponseEntity<List<OrderResponse>> getAllOrders() {
-
-        List<OrderResponse> response = orderService.getAllOrders();
-
-        return ResponseEntity.ok(response);
-    }
-
-    // Get Order By Id
-    @GetMapping("/{id}")
-    public ResponseEntity<OrderResponse> getOrderById(
-            @PathVariable Long id)
-            throws OrderException {
-
-        OrderResponse response = orderService.getOrderById(id);
-
-        return ResponseEntity.ok(response);
-    }
-
-    // Update Order Status
-    @PutMapping("/{id}")
-    public ResponseEntity<OrderResponse> updateOrder(
-            @PathVariable Long id,
-            @Valid @RequestBody UpdateOrderRequest request)
-            throws OrderException {
+        String email = authentication.getName();
 
         OrderResponse response =
-                orderService.updateOrder(id, request);
+                orderService.createOrder(
+                        email,
+                        request.getAddressId());
 
-        return ResponseEntity.ok(response);
+        return new ResponseEntity<>(
+                response,
+                HttpStatus.CREATED);
     }
 
-    // Delete Order
+    // =====================================================
+    // GET ALL ORDERS
+    // =====================================================
+
+    @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<OrderResponse>> getAllOrders() {
+
+        return ResponseEntity.ok(
+                orderService.getAllOrders());
+    }
+
+    // =====================================================
+    // GET ORDER BY ID
+    // =====================================================
+
+    @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','CUSTOMER')")
+    public ResponseEntity<OrderResponse> getOrderById(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                orderService.getOrderById(id));
+    }
+
+    // =====================================================
+    // UPDATE ORDER
+    // =====================================================
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('CUSTOMER')")
+    public ResponseEntity<OrderResponse> updateOrder(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateOrderRequest request) {
+
+        return ResponseEntity.ok(
+                orderService.updateOrder(id, request));
+    }
+
+    // =====================================================
+    // DELETE ORDER
+    // =====================================================
+
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<String> deleteOrder(
-            @PathVariable Long id)
-            throws OrderException {
+            @PathVariable Long id) {
 
         orderService.deleteOrder(id);
 
-        return ResponseEntity.ok("Order deleted successfully");
+        return ResponseEntity.ok(
+                "Order deleted successfully");
     }
 
-    // Find Order By Order Id
+    // =====================================================
+    // FIND ORDER BY ORDER ID
+    // =====================================================
+
     @GetMapping("/order/{orderId}")
     public ResponseEntity<OrderResponse> findByOrderId(
-            @PathVariable String orderId)
-            throws OrderException {
+            @PathVariable String orderId) {
 
-        OrderResponse response =
-                orderService.findByOrderId(orderId);
-
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(
+                orderService.findByOrderId(orderId));
     }
 
-    // Get Orders Of User
+    // =====================================================
+    // GET ORDERS OF USER
+    // =====================================================
+
     @GetMapping("/user/{userId}")
+    @PreAuthorize("hasRole('CUSTOMER')")
     public ResponseEntity<List<OrderResponse>> findByUser(
-            @PathVariable Long userId)
-            throws OrderException {
+            @PathVariable Long userId) {
 
-        List<OrderResponse> response =
-                orderService.findByUser(userId);
-
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(
+                orderService.findByUser(userId));
     }
 
-    // Get Orders By Status
+    // =====================================================
+    // GET ORDERS BY STATUS
+    // =====================================================
+
     @GetMapping("/status/{status}")
+    @PreAuthorize("hasRole('CUSTOMER')")
     public ResponseEntity<List<OrderResponse>> findByStatus(
             @PathVariable OrderStatus status) {
 
-        List<OrderResponse> response =
-                orderService.findByOrderStatus(status);
-
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(
+                orderService.findByOrderStatus(status));
     }
 
-    // User Order History
+    // =====================================================
+    // ORDER HISTORY
+    // =====================================================
+
     @GetMapping("/history/{userId}")
+    @PreAuthorize("hasRole('CUSTOMER')")
     public ResponseEntity<List<OrderResponse>> orderHistory(
-            @PathVariable Long userId)
-            throws OrderException {
+            @PathVariable Long userId) {
 
-        List<OrderResponse> response =
-                orderService.findOrderHistory(userId);
+        return ResponseEntity.ok(
+                orderService.findOrderHistory(userId));
+    }
 
-        return ResponseEntity.ok(response);
+    // =====================================================
+    // MARK PAYMENT SUCCESS
+    // =====================================================
+
+    @PutMapping("/{id}/payment")
+    @PreAuthorize("hasRole('CUSTOMER')")
+    public ResponseEntity<OrderResponse> markPaymentSuccess(
+            Authentication authentication,
+            @PathVariable Long id,
+            @RequestBody PaymentUpdateRequest request) {
+
+        String email = authentication.getName();
+
+        return ResponseEntity.ok(
+                orderService.markPaymentSuccess(
+                        id,
+                        email,
+                        request.getRazorpayOrderId(),
+                        request.getRazorpayPaymentId(),
+                        request.getPaymentMethod()
+                )
+        );
     }
 }

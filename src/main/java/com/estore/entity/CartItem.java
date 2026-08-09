@@ -42,8 +42,6 @@ public class CartItem {
     @Column(name = "sub_total")
     private double subTotal;
 
-    @Column(name = "user_id")
-    private long userId;
 
     // Default Constructor
     public CartItem() {
@@ -52,7 +50,7 @@ public class CartItem {
     // Parameterized Constructor
     public CartItem(Integer cartItemId, Cart cart, Product product, String size,
                     Integer quantity, double price, int discountedPrice,
-                    double subTotal, long userId) {
+                    double subTotal) {
         super();
         this.cartItemId = cartItemId;
         this.cart = cart;
@@ -62,7 +60,7 @@ public class CartItem {
         this.price = price;
         this.discountedPrice = discountedPrice;
         this.subTotal = subTotal;
-        this.userId = userId;
+   
     }
 
     // Getters and Setters
@@ -131,18 +129,11 @@ public class CartItem {
         this.subTotal = subTotal;
     }
 
-    public long getUserId() {
-        return userId;
-    }
-
-    public void setUserId(long userId) {
-        this.userId = userId;
-    }
-
+  
     @Override
     public int hashCode() {
         return Objects.hash(cartItemId, cart, product, size, quantity,
-                price, discountedPrice, subTotal, userId);
+                price, discountedPrice, subTotal);
     }
 
     @Override
@@ -165,8 +156,7 @@ public class CartItem {
                 && Objects.equals(quantity, other.quantity)
                 && Double.compare(price, other.price) == 0
                 && discountedPrice == other.discountedPrice
-                && Double.compare(subTotal, other.subTotal) == 0
-                && userId == other.userId;
+                && Double.compare(subTotal, other.subTotal) == 0;
     }
 
     @Override
@@ -179,7 +169,6 @@ public class CartItem {
                 + ", price=" + price
                 + ", discountedPrice=" + discountedPrice
                 + ", subTotal=" + subTotal
-                + ", userId=" + userId
                 + "]";
     }
 }

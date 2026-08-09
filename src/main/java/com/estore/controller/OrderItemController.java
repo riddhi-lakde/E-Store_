@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.estore.request.CreateOrderItemRequest;
@@ -22,7 +23,7 @@ public class OrderItemController {
     public OrderItemController(OrderItemService orderItemService) {
         this.orderItemService = orderItemService;
     }
-
+    @PreAuthorize("hasRole('CUSTOMER')")
     @PostMapping
     public ResponseEntity<OrderItemResponse> createOrderItem(
             @Valid @RequestBody CreateOrderItemRequest request) {
@@ -31,14 +32,14 @@ public class OrderItemController {
                 orderItemService.createOrderItem(request),
                 HttpStatus.CREATED);
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public ResponseEntity<List<OrderItemResponse>> getAllOrderItems() {
 
         return ResponseEntity.ok(
                 orderItemService.getAllOrderItems());
     }
-
+    @PreAuthorize("hasAnyRole('ADMIN','CUSTOMER')")
     @GetMapping("/{id}")
     public ResponseEntity<OrderItemResponse> getOrderItemById(
             @PathVariable Long id) {
@@ -46,7 +47,7 @@ public class OrderItemController {
         return ResponseEntity.ok(
                 orderItemService.getOrderItemById(id));
     }
-
+    @PreAuthorize("hasRole('CUSTOMER')")
     @PutMapping("/{id}")
     public ResponseEntity<OrderItemResponse> updateOrderItem(
             @PathVariable Long id,
@@ -55,7 +56,7 @@ public class OrderItemController {
         return ResponseEntity.ok(
                 orderItemService.updateOrderItem(id, request));
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteOrderItem(
             @PathVariable Long id) {
@@ -73,7 +74,7 @@ public class OrderItemController {
         return ResponseEntity.ok(
                 orderItemService.getOrderItemsByOrder(orderId));
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/product/{productId}")
     public ResponseEntity<List<OrderItemResponse>>
     getOrderItemsByProduct(@PathVariable Long productId){

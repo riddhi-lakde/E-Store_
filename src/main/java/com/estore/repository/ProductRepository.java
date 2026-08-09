@@ -10,59 +10,171 @@ import com.estore.entity.Product;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
-    // Find products by category
-    @Query("SELECT p FROM Product p WHERE LOWER(p.category.categoryName) = LOWER(:category)")
-    List<Product> findByCategory(@Param("category") String category);
+    // =====================================================
+    // FIND PRODUCTS BY CATEGORY
+    // Includes:
+    // 1. Direct category
+    // 2. Child category
+    // 3. Grandchild category
+    // =====================================================
 
-    // Search products by title, description, brand or category
-    @Query("SELECT p FROM Product p " +
-           "WHERE LOWER(p.title) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(p.description) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(p.brand) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(p.category.categoryName) LIKE LOWER(CONCAT('%', :query, '%'))")
-    List<Product> searchProduct(@Param("query") String query);
+    @Query("""
+        SELECT DISTINCT p
+        FROM Product p
+        LEFT JOIN p.category c
+        LEFT JOIN c.parentCategory parent
+        LEFT JOIN parent.parentCategory grandParent
+        WHERE
+            LOWER(c.categoryName) = LOWER(:category)
+            OR LOWER(parent.categoryName) = LOWER(:category)
+            OR LOWER(grandParent.categoryName) = LOWER(:category)
+    """)
+    List<Product> findByCategory(
+            @Param("category") String category
+    );
 
-    // Filter products
-    @Query("SELECT p FROM Product p " +
-           "WHERE (:category = '' OR LOWER(p.category.categoryName) = LOWER(:category)) " +
-           "AND ((:minPrice IS NULL AND :maxPrice IS NULL) " +
-           "OR p.discountedPrice BETWEEN :minPrice AND :maxPrice) " +
-           "AND (:minDiscount IS NULL OR p.discountPercent >= :minDiscount) " +
-           "ORDER BY " +
-           "CASE WHEN :sort = 'price_low' THEN p.discountedPrice END ASC, " +
-           "CASE WHEN :sort = 'price_high' THEN p.discountedPrice END DESC")
-    List<Product> filterProducts(
-            @Param("category") String category,
-            @Param("minPrice") Integer minPrice,
-            @Param("maxPrice") Integer maxPrice,
-            @Param("minDiscount") Integer minDiscount,
-            @Param("sort") String sort);
 
-    // Find products by brand
-    @Query("SELECT p FROM Product p WHERE LOWER(p.brand) = LOWER(:brand)")
-    List<Product> findByBrand(@Param("brand") String brand);
+    // =====================================================
+    // SEARCH PRODUCTS
+    // =====================================================
 
-    // Find products by color
-    @Query("SELECT p FROM Product p WHERE LOWER(p.color) = LOWER(:color)")
-    List<Product> findByColor(@Param("color") String color);
+    @Query("""
+        SELECT p
+        FROM Product p
+        WHERE
+            LOWER(p.title) LIKE LOWER(CONCAT('%', :query, '%'))
+            OR LOWER(p.description) LIKE LOWER(CONCAT('%', :query, '%'))
+            OR LOWER(p.brand) LIKE LOWER(CONCAT('%', :query, '%'))
+            OR LOWER(p.category.categoryName)
+                LIKE LOWER(CONCAT('%', :query, '%'))
+    """)
+    List<Product> searchProduct(
+            @Param("query") String query
+    );
 
-    // Find products in price range
-    @Query("SELECT p FROM Product p WHERE p.discountedPrice BETWEEN :minPrice AND :maxPrice")
+
+    // =====================================================
+    // FILTER PRODUCTS
+    // =====================================================
+
+    @Query("""
+    	    SELECT DISTINCT p
+    	    FROM Product p
+    	    LEFT JOIN p.category c
+    	    LEFT JOIN c.parentCategory parent
+    	    LEFT JOIN parent.parentCategory grandParent
+    	    WHERE
+    	        (
+    	            :category = ''
+    	            OR LOWER(c.categoryName) = LOWER(:category)
+    	            OR LOWER(parent.categoryName) = LOWER(:category)
+    	            OR LOWER(grandParent.categoryName) = LOWER(:category)
+    	        )
+    	        AND
+    	        (
+    	            (:minPrice IS NULL AND :maxPrice IS NULL)
+    	            OR p.discountedPrice BETWEEN :minPrice AND :maxPrice
+    	        )
+    	        AND
+    	        (
+    	            :minDiscount IS NULL
+    	            OR p.discountPercent >= :minDiscount
+    	        )
+    	    ORDER BY
+    	        CASE
+    	            WHEN :sort = 'price_low'
+    	            THEN p.discountedPrice
+    	        END ASC,
+
+    	        CASE
+    	            WHEN :sort = 'price_high'
+    	            THEN p.discountedPrice
+    	        END DESC
+    	""")
+    	List<Product> filterProducts(
+    	        @Param("category") String category,
+    	        @Param("minPrice") Integer minPrice,
+    	        @Param("maxPrice") Integer maxPrice,
+    	        @Param("minDiscount") Integer minDiscount,
+    	        @Param("sort") String sort
+    	);
+
+
+    // =====================================================
+    // FIND BY BRAND
+    // =====================================================
+
+    @Query("""
+        SELECT p
+        FROM Product p
+        WHERE LOWER(p.brand) = LOWER(:brand)
+    """)
+    List<Product> findByBrand(
+            @Param("brand") String brand
+    );
+
+
+    // =====================================================
+    // FIND BY COLOR
+    // =====================================================
+
+    @Query("""
+        SELECT p
+        FROM Product p
+        WHERE LOWER(p.color) = LOWER(:color)
+    """)
+    List<Product> findByColor(
+            @Param("color") String color
+    );
+
+
+    // =====================================================
+    // FIND BY PRICE RANGE
+    // =====================================================
+
+    @Query("""
+        SELECT p
+        FROM Product p
+        WHERE p.discountedPrice
+        BETWEEN :minPrice AND :maxPrice
+    """)
     List<Product> findByPriceRange(
             @Param("minPrice") Integer minPrice,
-            @Param("maxPrice") Integer maxPrice);
+            @Param("maxPrice") Integer maxPrice
+    );
 
-    // Find products by minimum discount
-    @Query("SELECT p FROM Product p WHERE p.discountPercent >= :discount")
+
+    // =====================================================
+    // FIND BY MINIMUM DISCOUNT
+    // =====================================================
+
+    @Query("""
+        SELECT p
+        FROM Product p
+        WHERE p.discountPercent >= :discount
+    """)
     List<Product> findByMinimumDiscount(
-            @Param("discount") Integer discount);
+            @Param("discount") Integer discount
+    );
 
-    // Find products by category and brand
-    @Query("SELECT p FROM Product p " +
-           "WHERE LOWER(p.category.categoryName) = LOWER(:category) " +
-           "AND LOWER(p.brand) = LOWER(:brand)")
+
+    // =====================================================
+    // FIND BY CATEGORY AND BRAND
+    // =====================================================
+
+    @Query("""
+        SELECT p
+        FROM Product p
+        WHERE
+            LOWER(p.category.categoryName)
+                = LOWER(:category)
+            AND
+            LOWER(p.brand)
+                = LOWER(:brand)
+    """)
     List<Product> findByCategoryAndBrand(
             @Param("category") String category,
-            @Param("brand") String brand);
+            @Param("brand") String brand
+    );
 
 }

@@ -13,6 +13,7 @@ import com.estore.repository.CartRepository;
 import com.estore.repository.UserRepository;
 import com.estore.request.AddCartRequest;
 import com.estore.request.UpdateCartRequest;
+import com.estore.response.CartItemResponse;
 import com.estore.response.CartResponse;
 import com.estore.service.CartService;
 
@@ -22,8 +23,9 @@ public class CartServiceImpl implements CartService {
     private final CartRepository cartRepository;
     private final UserRepository userRepository;
 
-    public CartServiceImpl(CartRepository cartRepository,
-                           UserRepository userRepository) {
+    public CartServiceImpl(
+            CartRepository cartRepository,
+            UserRepository userRepository) {
 
         this.cartRepository = cartRepository;
         this.userRepository = userRepository;
@@ -36,6 +38,14 @@ public class CartServiceImpl implements CartService {
         User user = userRepository.findById(request.getUserId())
                 .orElseThrow(() ->
                         new UserException("User not found"));
+
+        Cart existingCart =
+                cartRepository.findByUser_Id(user.getId());
+
+        if (existingCart != null) {
+            throw new CartException(
+                    "Cart already exists for this user");
+        }
 
         Cart cart = new Cart();
 
@@ -72,8 +82,9 @@ public class CartServiceImpl implements CartService {
     }
 
     @Override
-    public CartResponse updateCart(Long id,
-                                   UpdateCartRequest request)
+    public CartResponse updateCart(
+            Long id,
+            UpdateCartRequest request)
             throws CartException {
 
         Cart cart = cartRepository.findById(id)
@@ -87,10 +98,12 @@ public class CartServiceImpl implements CartService {
         cart.setUser(user);
         cart.setTotalItems(request.getTotalItems());
         cart.setTotalPrice(request.getTotalPrice());
-        cart.setTotalDiscountedPrice(request.getTotalDiscountedPrice());
+        cart.setTotalDiscountedPrice(
+                request.getTotalDiscountedPrice());
         cart.setDiscount(request.getDiscount());
 
-        Cart updatedCart = cartRepository.save(cart);
+        Cart updatedCart =
+                cartRepository.save(cart);
 
         return mapToResponse(updatedCart);
     }
@@ -110,7 +123,8 @@ public class CartServiceImpl implements CartService {
     public CartResponse findByCartId(Long cartId)
             throws CartException {
 
-        Cart cart = cartRepository.findByCartId(cartId);
+        Cart cart =
+                cartRepository.findByCartId(cartId);
 
         if (cart == null) {
             throw new CartException("Cart not found");
@@ -120,29 +134,89 @@ public class CartServiceImpl implements CartService {
     }
 
     @Override
-    public List<CartResponse> findByUserId(Long userId) {
+    public CartResponse findByUserId(Long userId)
+            throws CartException {
 
-        return cartRepository.findByUser_Id(userId)
-                .stream()
-                .map(this::mapToResponse)
-                .toList();
+        Cart cart =
+                cartRepository.findByUser_Id(userId);
+
+        if (cart == null) {
+            throw new CartException("Cart not found");
+        }
+
+        return mapToResponse(cart);
     }
 
     private CartResponse mapToResponse(Cart cart) {
 
-        CartResponse response = new CartResponse();
+        CartResponse response =
+                new CartResponse();
 
         response.setCartId(cart.getCartId());
 
         if (cart.getUser() != null) {
-            response.setUserId(cart.getUser().getId());
+            response.setUserId(
+                    cart.getUser().getId());
         }
 
-        response.setTotalItems(cart.getTotalItems());
-        response.setTotalPrice(cart.getTotalPrice());
-        response.setTotalDiscountedPrice(cart.getTotalDiscountedPrice());
-        response.setDiscount(cart.getDiscount());
-        response.setCreatedTime(cart.getCreatedTime());
+        response.setTotalItems(
+                cart.getTotalItems());
+
+        response.setTotalPrice(
+                cart.getTotalPrice());
+
+        response.setTotalDiscountedPrice(
+                cart.getTotalDiscountedPrice());
+
+        response.setDiscount(
+                cart.getDiscount());
+
+        response.setCreatedTime(
+                cart.getCreatedTime());
+
+        List<CartItemResponse> items =
+                cart.getCartItems()
+                        .stream()
+                        .map(item -> {
+
+                            CartItemResponse dto =
+                                    new CartItemResponse();
+
+                            dto.setCartItemId(
+                                    item.getCartItemId());
+
+                            dto.setCartId(
+                                    cart.getCartId());
+
+                            dto.setProductId(
+                                    item.getProduct().getId());
+
+                            dto.setProductName(
+                                    item.getProduct().getTitle());
+
+                            dto.setImageUrl(
+                                    item.getProduct().getImageUrl());
+
+                            dto.setSize(
+                                    item.getSize());
+
+                            dto.setQuantity(
+                                    item.getQuantity());
+
+                            dto.setPrice(
+                                    item.getPrice());
+
+                            dto.setDiscountedPrice(
+                                    item.getDiscountedPrice());
+
+                            dto.setSubTotal(
+                                    item.getSubTotal());
+
+                            return dto;
+                        })
+                        .toList();
+
+        response.setCartItems(items);
 
         return response;
     }

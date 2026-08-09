@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.estore.request.CreateRatingRequest;
@@ -26,6 +27,7 @@ public class RatingController {
     /**
      * Create Rating
      */
+    @PreAuthorize("hasRole('CUSTOMER')")
     @PostMapping
     public ResponseEntity<RatingResponse> createRating(
             @Valid @RequestBody CreateRatingRequest request) {
@@ -64,6 +66,7 @@ public class RatingController {
     /**
      * Update Rating
      */
+    @PreAuthorize("hasRole('CUSTOMER')")
     @PutMapping("/{id}")
     public ResponseEntity<RatingResponse> updateRating(
             @PathVariable Long id,
@@ -78,6 +81,7 @@ public class RatingController {
     /**
      * Delete Rating
      */
+    @PreAuthorize("hasRole('CUSTOMER')")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteRating(
             @PathVariable Long id) {
@@ -103,6 +107,7 @@ public class RatingController {
     /**
      * Get Ratings By User
      */
+    @PreAuthorize("hasAnyRole('ADMIN','CUSTOMER')")
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<RatingResponse>> getRatingsByUser(
             @PathVariable Long userId) {

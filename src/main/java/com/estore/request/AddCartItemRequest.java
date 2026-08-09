@@ -2,8 +2,6 @@ package com.estore.request;
 
 public class AddCartItemRequest {
 
-    private Long cartId;
-
     private Long productId;
 
     private Integer quantity;
@@ -11,23 +9,6 @@ public class AddCartItemRequest {
     private String size;
 
     public AddCartItemRequest() {
-    }
-
-    public AddCartItemRequest(Long cartId, Long productId,
-            Integer quantity, String size) {
-
-        this.cartId = cartId;
-        this.productId = productId;
-        this.quantity = quantity;
-        this.size = size;
-    }
-
-    public Long getCartId() {
-        return cartId;
-    }
-
-    public void setCartId(Long cartId) {
-        this.cartId = cartId;
     }
 
     public Long getProductId() {

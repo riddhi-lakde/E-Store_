@@ -1,7 +1,5 @@
 package com.estore.repository;
 
-import java.util.List;
-
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -12,6 +10,6 @@ public interface CartRepository extends JpaRepository<Cart, Long> {
 
     Cart findByCartId(Long cartId);
 
-    List<Cart> findByUser_Id(Long userId);
+    Cart findByUser_Id(Long userId);
 
 }

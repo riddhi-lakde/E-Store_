@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import com.estore.exception.CartItemException;
@@ -22,19 +24,27 @@ public class CartItemController {
         this.cartItemService = cartItemService;
     }
 
-    // Add Cart Item
     @PostMapping
+    @PreAuthorize("hasRole('CUSTOMER')")
     public ResponseEntity<CartItemResponse> saveCartItem(
+
+            Authentication authentication,
+
             @RequestBody AddCartItemRequest request)
+
             throws CartItemException {
 
+        String email = authentication.getName();
+
         CartItemResponse response =
-                cartItemService.saveCartItem(request);
+                cartItemService.saveCartItem(email, request);
 
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
+        return new ResponseEntity<>(
+                response,
+                HttpStatus.CREATED);
     }
-
     // Get All Cart Items
+    @PreAuthorize("hasRole('CUSTOMER')")
     @GetMapping
     public ResponseEntity<List<CartItemResponse>> getAllCartItems() {
 
@@ -45,6 +55,7 @@ public class CartItemController {
     }
 
     // Get Cart Item By Id
+    @PreAuthorize("hasRole('CUSTOMER')")
     @GetMapping("/{id}")
     public ResponseEntity<CartItemResponse> getCartItemById(
             @PathVariable Integer id)
@@ -57,6 +68,7 @@ public class CartItemController {
     }
 
     // Update Cart Item
+    @PreAuthorize("hasRole('CUSTOMER')")
     @PutMapping("/{id}")
     public ResponseEntity<CartItemResponse> updateCartItem(
             @PathVariable Integer id,
@@ -70,6 +82,7 @@ public class CartItemController {
     }
 
     // Delete Cart Item
+    @PreAuthorize("hasRole('CUSTOMER')")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteCartItem(
             @PathVariable Integer id)

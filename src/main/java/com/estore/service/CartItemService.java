@@ -9,8 +9,10 @@ import com.estore.response.CartItemResponse;
 
 public interface CartItemService {
 
-    CartItemResponse saveCartItem(AddCartItemRequest request)
-            throws CartItemException;
+	CartItemResponse saveCartItem(
+	        String email,
+	        AddCartItemRequest request)
+	        throws CartItemException;
 
     List<CartItemResponse> getAllCartItems();
 

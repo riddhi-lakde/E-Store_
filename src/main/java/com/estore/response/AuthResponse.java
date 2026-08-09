@@ -2,35 +2,23 @@ package com.estore.response;
 
 public class AuthResponse {
 
-    private String jwt;
-    private boolean status;
+    private String token;
+
     private String message;
+
     private String role;
+
+    private boolean success;
 
     public AuthResponse() {
     }
 
-    public AuthResponse(String jwt, boolean status, String message, String role) {
-        this.jwt = jwt;
-        this.status = status;
-        this.message = message;
-        this.role = role;
+    public String getToken() {
+        return token;
     }
 
-    public String getJwt() {
-        return jwt;
-    }
-
-    public void setJwt(String jwt) {
-        this.jwt = jwt;
-    }
-
-    public boolean isStatus() {
-        return status;
-    }
-
-    public void setStatus(boolean status) {
-        this.status = status;
+    public void setToken(String token) {
+        this.token = token;
     }
 
     public String getMessage() {
@@ -47,5 +35,13 @@ public class AuthResponse {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public void setSuccess(boolean success) {
+        this.success = success;
     }
 }

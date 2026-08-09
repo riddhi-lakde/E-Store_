@@ -35,7 +35,11 @@ public class Order {
     @JoinColumn(name = "user_id")
     private User user;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(
+            mappedBy = "order",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
     private List<OrderItem> orderItems = new ArrayList<>();
 
     @Column(name = "order_date")
@@ -67,16 +71,44 @@ public class Order {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    // =====================================================
+    // PAYMENT DETAILS
+    // =====================================================
+
+    @Column(name = "payment_status")
+    private String paymentStatus;
+
+    @Column(name = "payment_method")
+    private String paymentMethod;
+
+    @Column(name = "razorpay_order_id")
+    private String razorpayOrderId;
+
+    @Column(name = "razorpay_payment_id")
+    private String razorpayPaymentId;
+
+    // =====================================================
+    // CONSTRUCTORS
+    // =====================================================
+
     public Order() {
     }
 
-    public Order(Long id, String orderId, User user, List<OrderItem> orderItems,
-                 LocalDateTime orderDate, LocalDateTime deliveryDate,
-                 Address shippingAddress, double totalAmount,
-                 Integer totalDiscountedPrice, Integer discount,
-                 OrderStatus orderStatus, int totalItem,
-                 LocalDateTime createdAt) {
-
+    public Order(
+            Long id,
+            String orderId,
+            User user,
+            List<OrderItem> orderItems,
+            LocalDateTime orderDate,
+            LocalDateTime deliveryDate,
+            Address shippingAddress,
+            double totalAmount,
+            Integer totalDiscountedPrice,
+            Integer discount,
+            OrderStatus orderStatus,
+            int totalItem,
+            LocalDateTime createdAt
+    ) {
         this.id = id;
         this.orderId = orderId;
         this.user = user;
@@ -91,6 +123,10 @@ public class Order {
         this.totalItem = totalItem;
         this.createdAt = createdAt;
     }
+
+    // =====================================================
+    // GETTERS / SETTERS
+    // =====================================================
 
     public Long getId() {
         return id;
@@ -196,6 +232,42 @@ public class Order {
         this.createdAt = createdAt;
     }
 
+    // =====================================================
+    // PAYMENT GETTERS / SETTERS
+    // =====================================================
+
+    public String getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(String paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
+
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public String getRazorpayOrderId() {
+        return razorpayOrderId;
+    }
+
+    public void setRazorpayOrderId(String razorpayOrderId) {
+        this.razorpayOrderId = razorpayOrderId;
+    }
+
+    public String getRazorpayPaymentId() {
+        return razorpayPaymentId;
+    }
+
+    public void setRazorpayPaymentId(String razorpayPaymentId) {
+        this.razorpayPaymentId = razorpayPaymentId;
+    }
+
     @Override
     public String toString() {
         return "Order{" +
@@ -212,6 +284,10 @@ public class Order {
                 ", orderStatus=" + orderStatus +
                 ", totalItem=" + totalItem +
                 ", createdAt=" + createdAt +
+                ", paymentStatus='" + paymentStatus + '\'' +
+                ", paymentMethod='" + paymentMethod + '\'' +
+                ", razorpayOrderId='" + razorpayOrderId + '\'' +
+                ", razorpayPaymentId='" + razorpayPaymentId + '\'' +
                 '}';
     }
 }

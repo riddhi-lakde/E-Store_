@@ -12,6 +12,8 @@ public class OrderItemResponse {
 
     private String productName;
 
+    private String imageUrl;
+
     private Long userId;
 
     private String size;
@@ -27,85 +29,91 @@ public class OrderItemResponse {
     public OrderItemResponse() {
     }
 
-	public Long getOrderItemId() {
-		return orderItemId;
-	}
+    public Long getOrderItemId() {
+        return orderItemId;
+    }
 
-	public void setOrderItemId(Long orderItemId) {
-		this.orderItemId = orderItemId;
-	}
+    public void setOrderItemId(Long orderItemId) {
+        this.orderItemId = orderItemId;
+    }
 
-	public Long getOrderId() {
-		return orderId;
-	}
+    public Long getOrderId() {
+        return orderId;
+    }
 
-	public void setOrderId(Long orderId) {
-		this.orderId = orderId;
-	}
+    public void setOrderId(Long orderId) {
+        this.orderId = orderId;
+    }
 
-	public Long getProductId() {
-		return productId;
-	}
+    public Long getProductId() {
+        return productId;
+    }
 
-	public void setProductId(Long productId) {
-		this.productId = productId;
-	}
+    public void setProductId(Long productId) {
+        this.productId = productId;
+    }
 
-	public String getProductName() {
-		return productName;
-	}
+    public String getProductName() {
+        return productName;
+    }
 
-	public void setProductName(String productName) {
-		this.productName = productName;
-	}
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
 
-	public Long getUserId() {
-		return userId;
-	}
+    public String getImageUrl() {
+        return imageUrl;
+    }
 
-	public void setUserId(Long userId) {
-		this.userId = userId;
-	}
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
 
-	public String getSize() {
-		return size;
-	}
+    public Long getUserId() {
+        return userId;
+    }
 
-	public void setSize(String size) {
-		this.size = size;
-	}
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
 
-	public Integer getQuantity() {
-		return quantity;
-	}
+    public String getSize() {
+        return size;
+    }
 
-	public void setQuantity(Integer quantity) {
-		this.quantity = quantity;
-	}
+    public void setSize(String size) {
+        this.size = size;
+    }
 
-	public double getPrice() {
-		return price;
-	}
+    public Integer getQuantity() {
+        return quantity;
+    }
 
-	public void setPrice(double price) {
-		this.price = price;
-	}
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
 
-	public double getDiscountedPrice() {
-		return discountedPrice;
-	}
+    public double getPrice() {
+        return price;
+    }
 
-	public void setDiscountedPrice(double discountedPrice) {
-		this.discountedPrice = discountedPrice;
-	}
+    public void setPrice(double price) {
+        this.price = price;
+    }
 
-	public LocalDateTime getDeliveryDate() {
-		return deliveryDate;
-	}
+    public double getDiscountedPrice() {
+        return discountedPrice;
+    }
 
-	public void setDeliveryDate(LocalDateTime deliveryDate) {
-		this.deliveryDate = deliveryDate;
-	}
+    public void setDiscountedPrice(double discountedPrice) {
+        this.discountedPrice = discountedPrice;
+    }
 
-  
+    public LocalDateTime getDeliveryDate() {
+        return deliveryDate;
+    }
+
+    public void setDeliveryDate(LocalDateTime deliveryDate) {
+        this.deliveryDate = deliveryDate;
+    }
 }

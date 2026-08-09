@@ -1,22 +1,21 @@
 package com.estore.response;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class CartResponse {
 
     private Long cartId;
-
     private Long userId;
 
     private int totalItems;
-
     private double totalPrice;
-
     private int totalDiscountedPrice;
-
     private int discount;
 
     private LocalDateTime createdTime;
+
+    private List<CartItemResponse> cartItems;
 
     public CartResponse() {
     }
@@ -75,5 +74,13 @@ public class CartResponse {
 
     public void setCreatedTime(LocalDateTime createdTime) {
         this.createdTime = createdTime;
+    }
+
+    public List<CartItemResponse> getCartItems() {
+        return cartItems;
+    }
+
+    public void setCartItems(List<CartItemResponse> cartItems) {
+        this.cartItems = cartItems;
     }
 }

@@ -17,8 +17,9 @@ public interface CartService {
     CartResponse getCartById(Long id)
             throws CartException;
 
-    CartResponse updateCart(Long id,
-                            UpdateCartRequest request)
+    CartResponse updateCart(
+            Long id,
+            UpdateCartRequest request)
             throws CartException;
 
     void deleteCart(Long id)
@@ -27,5 +28,7 @@ public interface CartService {
     CartResponse findByCartId(Long cartId)
             throws CartException;
 
-    List<CartResponse> findByUserId(Long userId);
+    CartResponse findByUserId(Long userId)
+            throws CartException;
+
 }

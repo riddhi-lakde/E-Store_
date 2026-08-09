@@ -11,4 +11,7 @@ public interface UserService {
 
     List<UserResponse> findAll();
 
+    // Logged-in User
+    UserResponse getProfile(String email);
+    UserResponse findByEmail(String email);
 }

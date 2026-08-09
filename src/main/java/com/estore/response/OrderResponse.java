@@ -1,6 +1,7 @@
 package com.estore.response;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import com.estore.enums.OrderStatus;
 
@@ -31,6 +32,9 @@ public class OrderResponse {
     private LocalDateTime deliveryDate;
 
     private LocalDateTime createdAt;
+
+    // NEW
+    private List<OrderItemResponse> orderItems;
 
     public OrderResponse() {
     }
@@ -139,4 +143,11 @@ public class OrderResponse {
         this.createdAt = createdAt;
     }
 
+    public List<OrderItemResponse> getOrderItems() {
+        return orderItems;
+    }
+
+    public void setOrderItems(List<OrderItemResponse> orderItems) {
+        this.orderItems = orderItems;
+    }
 }

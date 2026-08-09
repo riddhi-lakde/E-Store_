@@ -9,19 +9,24 @@ import com.estore.response.AddressResponse;
 
 public interface AddressService {
 
-    AddressResponse saveAddress(AddressRequest request)
+    AddressResponse saveAddress(
+            String email,
+            AddressRequest request)
             throws AddressException;
 
-    List<AddressResponse> getAllAddresses();
+    List<AddressResponse> getAllAddresses(
+            String email);
 
-    AddressResponse getAddressById(Long id)
+    AddressResponse getAddressById(
+            Long id)
             throws AddressException;
 
-    AddressResponse updateAddress(Long id,
+    AddressResponse updateAddress(
+            Long id,
             UpdateAddressRequest request)
             throws AddressException;
 
-    void deleteAddress(Long id)
+    void deleteAddress(
+            Long id)
             throws AddressException;
-
 }

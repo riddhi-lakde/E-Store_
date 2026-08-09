@@ -29,12 +29,35 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public UserResponse findByEmail(String email) {
+
+        User user = userRepository.findByEmail(email);
+
+        if (user == null) {
+            throw new UserException(
+                    "User not found");
+        }
+
+        return mapToResponse(user);
+    }
+    @Override
     public List<UserResponse> findAll() {
 
         return userRepository.findAll()
                 .stream()
                 .map(this::mapToResponse)
                 .toList();
+    }
+    @Override
+    public UserResponse getProfile(String email) {
+
+        User user = userRepository.findByEmail(email);
+
+        if (user == null) {
+            throw new UserException("User not found");
+        }
+
+        return mapToResponse(user);
     }
 
     private UserResponse mapToResponse(User user) {

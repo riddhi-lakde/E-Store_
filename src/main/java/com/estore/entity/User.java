@@ -40,6 +40,7 @@ public class User {
     @Enumerated(EnumType.STRING)
     private UserRole role;
     
+    @Column(nullable = false, unique = true)
     private String mobile;
 
     @JsonIgnore
